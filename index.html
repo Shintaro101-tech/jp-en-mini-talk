@@ -678,11 +678,27 @@ function launchConfetti() {
 // ===== スロット回転ロジック =====
 const spinning = {};
 
+// 一度出たものはしばらく出さない（クールダウン）。発表者は日本語・英語で共通の履歴。
+const pickHistory = { jpTopic: [], enTopic: [], names: [] };
+const histKey = (cfg, slotId) => cfg.kind === 'name' ? 'names' : slotId;
+const itemValue = (it) => (it && typeof it === 'object') ? it.main : it;
+
+// recent に含まれないものから候補を作る（全部除外されたら全件を候補に）
+function eligibleIndices(items, key) {
+  const cooldown = Math.min(items.length - 1, Math.floor(items.length / 2));
+  const recent = new Set(pickHistory[key].slice(0, cooldown));
+  const elig = items.map((_, i) => i).filter(i => !recent.has(itemValue(items[i])));
+  return elig.length ? elig : items.map((_, i) => i);
+}
+
 function spin(slotId) {
   if (spinning[slotId]) return;
   const cfg = SLOTS[slotId];
   const items = getItems(slotId);
   if (!items.length) { alert('項目がありません。⚙️設定から追加してください。'); return; }
+
+  const key = histKey(cfg, slotId);
+  const elig = eligibleIndices(items, key);
 
   spinning[slotId] = true;
   const textEl = document.getElementById(slotId + 'Text');
@@ -707,8 +723,11 @@ function spin(slotId) {
     count++;
 
     if (count >= totalTicks) {
-      const finalIdx = Math.floor(Math.random() * items.length);
+      const finalIdx = elig[Math.floor(Math.random() * elig.length)];
       const item = items[finalIdx];
+      // 履歴に記録（最新を先頭に、プール件数まで保持）
+      pickHistory[key].unshift(itemValue(item));
+      if (pickHistory[key].length > items.length) pickHistory[key].length = items.length;
       if (item && typeof item === 'object' && item.furi) {
         textEl.innerHTML = '<span class="furi">' + esc(item.furi) + '</span>' +
                            '<span class="main">' + esc(item.main) + '</span>';
