@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mini Talk 🇯🇵🇬🇧 日本語＆英語ミニトーク</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Baloo+2:wght@600;700;800&display=swap');
+  /* ユニバーサルデザイン書体：日本語=BIZ UDPゴシック、英語=Lexend（読書効率向け） */
+  @import url('https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Lexend:wght@400;500;700&display=swap');
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-family: 'BIZ UDPGothic', 'Lexend', sans-serif;
+    letter-spacing: 0.02em;
     min-height: 100vh;
     background: linear-gradient(135deg, #2af598 0%, #009efd 50%, #6a11cb 100%);
     display: flex;
@@ -109,7 +111,7 @@
     line-height: 1.5;
     transition: opacity 0.1s;
   }
-  .slot-text.en-text { font-family: 'Baloo 2', 'M PLUS Rounded 1c', sans-serif; }
+  .slot-text.en-text { font-family: 'Lexend', 'BIZ UDPGothic', sans-serif; }
   .slot-text.placeholder { color: #b0b0c8; font-weight: 400; font-size: 1.05rem; }
   .slot-text.decided {
     color: #6c2bd9;
@@ -139,7 +141,7 @@
     padding: 15px 34px;
     border: none;
     border-radius: 50px;
-    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-family: 'BIZ UDPGothic', 'Lexend', sans-serif;
     font-size: 1.05rem;
     font-weight: 700;
     color: #fff;
@@ -264,7 +266,7 @@
     border-top: 2px dashed #e0e4f5;
   }
   .timer-time {
-    font-family: 'Baloo 2', sans-serif;
+    font-family: 'Lexend', 'BIZ UDPGothic', sans-serif;
     font-size: 2.6rem;
     font-weight: 800;
     color: #4a4a6a;
