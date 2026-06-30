@@ -257,6 +257,55 @@
   .btn-save { background: linear-gradient(135deg, #43e97b, #38f9d7); color:#0a5; }
   .btn-cancel { background: #e5e7eb; color: #555; box-shadow:none; }
 
+  /* ===== カウントダウンタイマー ===== */
+  .timer-box {
+    margin-top: 22px;
+    padding: 16px 14px 14px;
+    border-top: 2px dashed #e0e4f5;
+  }
+  .timer-time {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: #4a4a6a;
+    line-height: 1;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+  .timer-time.running { color: #16a34a; }
+  .timer-time.warning { color: #f59e0b; }
+  .timer-time.finished { color: #ef4444; animation: timerFlash 0.6s ease-in-out infinite; }
+  @keyframes timerFlash { 0%,100% { opacity:1; } 50% { opacity:0.25; } }
+
+  .timer-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+  .timer-btn {
+    border: none;
+    border-radius: 20px;
+    padding: 7px 13px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: #eef1ff;
+    color: #5b5b7a;
+    transition: all 0.2s;
+  }
+  .timer-btn:hover { background: #dde3ff; }
+  .timer-btn.active { background: #a78bfa; color: #fff; }
+  .timer-main {
+    border: none;
+    border-radius: 20px;
+    padding: 7px 18px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+  }
+  .timer-main.pause { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+  .timer-reset { background: #e5e7eb; color: #555; }
+
   @media (max-width: 480px) {
     h1 { font-size: 1.45rem; }
     .card { padding: 24px 16px; }
@@ -287,6 +336,23 @@
   <div class="number-badge" id="jpTopicBadge" style="display:none">No. --</div>
   <br>
   <button class="btn btn-jp-topic" id="jpTopicBtn" onclick="spin('jpTopic')">🎲 トピックを決める！</button>
+
+  <div class="timer-box">
+    <div class="timer-time" id="jpTimerTime">01:00</div>
+    <div class="timer-row" id="jpTimerPresets">
+      <button class="timer-btn" onclick="timerSet('jp',30)">30秒</button>
+      <button class="timer-btn" onclick="timerSet('jp',60)">1分</button>
+      <button class="timer-btn" onclick="timerSet('jp',120)">2分</button>
+      <button class="timer-btn" onclick="timerSet('jp',180)">3分</button>
+      <button class="timer-btn" onclick="timerSet('jp',300)">5分</button>
+    </div>
+    <div class="timer-row">
+      <button class="timer-btn" onclick="timerAdjust('jp',-10)">−10秒</button>
+      <button class="timer-btn" onclick="timerAdjust('jp',10)">＋10秒</button>
+      <button class="timer-main" id="jpTimerBtn" onclick="timerToggle('jp')">▶ スタート</button>
+      <button class="timer-btn timer-reset" onclick="timerReset('jp')">⟲ リセット</button>
+    </div>
+  </div>
 </div>
 
 <div class="card jp-name">
@@ -312,6 +378,23 @@
   <div class="number-badge" id="enTopicBadge" style="display:none">No. --</div>
   <br>
   <button class="btn btn-en-topic" id="enTopicBtn" onclick="spin('enTopic')">🎲 Pick a topic!</button>
+
+  <div class="timer-box">
+    <div class="timer-time" id="enTimerTime">01:00</div>
+    <div class="timer-row" id="enTimerPresets">
+      <button class="timer-btn" onclick="timerSet('en',30)">30s</button>
+      <button class="timer-btn" onclick="timerSet('en',60)">1min</button>
+      <button class="timer-btn" onclick="timerSet('en',120)">2min</button>
+      <button class="timer-btn" onclick="timerSet('en',180)">3min</button>
+      <button class="timer-btn" onclick="timerSet('en',300)">5min</button>
+    </div>
+    <div class="timer-row">
+      <button class="timer-btn" onclick="timerAdjust('en',-10)">−10s</button>
+      <button class="timer-btn" onclick="timerAdjust('en',10)">＋10s</button>
+      <button class="timer-main" id="enTimerBtn" onclick="timerToggle('en')">▶ Start</button>
+      <button class="timer-btn timer-reset" onclick="timerReset('en')">⟲ Reset</button>
+    </div>
+  </div>
 </div>
 
 <div class="card en-name">
@@ -381,41 +464,56 @@
 <script>
 // ===== デフォルトデータ =====
 const DEFAULT_JP_TOPICS = [
-  "最近ハマっていること",
-  "好きな食べ物ベスト3",
-  "休日の過ごし方",
-  "行ってみたい国・場所",
-  "好きな音楽・アーティスト",
-  "おすすめのアニメ・漫画・本",
-  "小学生に戻れたら何をする？",
-  "宝くじで100万円当たったら何に使う？",
-  "無人島に一つだけ持っていくなら？",
-  "タイムマシンで過去と未来、どっちに行く？",
-  "自分を動物に例えると？",
-  "将来やってみたいこと・夢",
-  "最近うれしかったこと",
-  "好きな教科・苦手な教科",
-  "今ハマっている部活・習い事",
-  "朝型？夜型？",
-  "犬派？猫派？",
-  "きのこの山？たけのこの里？",
-  "もし一日だけ透明人間になれたら？",
-  "ちょっと自慢できること",
-  "最近見た映画・ドラマ・動画",
-  "好きな季節とその理由",
-  "スマホで一番使うアプリ",
-  "コンビニで必ず買うもの",
-  "自分の長所だと思うところ",
-  "自分なりのストレス解消法",
-  "修学旅行で行きたい場所",
-  "今ハマっている「推し」について語る",
-  "最近一番笑ったこと",
-  "学校に新しい教科を作るなら何？",
-  "夏休みにやりたいこと",
-  "もう一度行きたい思い出の場所",
-  "生まれ変わるなら何になりたい？",
-  "今ほしいものベスト3",
-  "10年後の自分はどうなっていたい？"
+  "一生「カレーしか食べられない」 vs 一生「ラーメンしか食べられない」、どっち？",
+  "「どこでもドア」 vs 「タイムマシン」、1つもらえるならどっち？",
+  "1日だけ巨人サイズ vs 1日だけ手のひらサイズ、なるならどっち？",
+  "一生スマホが充電10%まで vs 一生Wi-Fiが超低速、どっちなら耐えられる？",
+  "一生「夏だけの世界」 vs 一生「冬だけの世界」、住むならどっち？",
+  "空を飛べる vs 透明になれる、選ぶならどっち？",
+  "一生「熱いものしか食べられない」 vs 一生「冷たいものしか食べられない」、どっち？",
+  "過去の自分に会える vs 未来の自分に会える、どっち？",
+  "動物の言葉が全部わかる vs 世界中の言葉が全部話せる、どっち？",
+  "お金持ちだけど友達ゼロ vs 普通だけど友達たくさん、どっち？",
+  "一生 同じ服しか着られない vs 一生 同じ髪型しかできない、どっち？",
+  "ご飯が一生「激辛」 vs 一生「激甘」、どっち？",
+  "一生 早口でしか話せない vs 一生 ゆっくりにしか話せない、どっち？",
+  "一生 どこにいても誰かに話しかけられる vs 一生 誰にも気づかれない、どっち？",
+  "一生 髪型がアフロ固定 vs 一生 サングラスが外せない、どっち？",
+  "一生 ジャンプで移動 vs 一生 後ろ向きで歩く、どっち？",
+  "みんなの心が読める vs 自分の考えが全員に伝わる、どっち？",
+  "一生 暑がり（冬でも汗だく） vs 一生 寒がり（夏でも凍える）、どっち？",
+  "有名人で自由がない vs 一生ふつうで平和、どっち？",
+  "1日が48時間になる vs 睡眠30分でOKになる、どっち？",
+  "一生 動画見放題でゲーム禁止 vs ゲームし放題で動画禁止、どっち？",
+  "どんな乗り物も乗り放題 vs どんな食べ物も食べ放題、どっち？",
+  "一生 雨男・雨女 vs 一生 必ず行列・渋滞に巻き込まれる、どっち？",
+  "100万円もらえるが3日間ずっと変なダンスを踊り続ける vs 何ももらわない、どっち？",
+  "一生 どんな写真も変顔で写る vs 一生 どんな声も赤ちゃん声になる、どっち？",
+  "もし宝くじで1億円当たったら、まず何に使う？",
+  "もし1日だけ「何をしても怒られない日」があったら、何をする？",
+  "もし1つだけ魔法が使えるなら、どんな魔法がいい？",
+  "もし明日から1ヶ月スマホもネットも使えなくなったら、どう過ごす？",
+  "もし食べても絶対に太らない日が1日あったら、何を食べまくる？",
+  "もし自分専用の便利ロボットをもらえたら、何をしてもらう？",
+  "もし自分のお店を開くなら、どんなお店？",
+  "もし1日だけ校長先生になれたら、何を変える？",
+  "もしクラス全員で無人島生活をするなら、自分は何担当？",
+  "もしドラえもんの道具を1つもらえるなら、何がほしい？",
+  "もし1週間まるごと自由な休みがあったら、何をする？",
+  "もし動物に1日だけなれるなら、何になってみたい？",
+  "もし1つだけ未来が分かるなら、何を知りたい？",
+  "もし無人島に1つだけ持っていけるなら、何を持っていく？",
+  "もし1日だけ有名人になれるなら、誰になってみたい？",
+  "もし新しいゲームやアプリを作れるなら、どんなものを作る？",
+  "もし学校に1つ施設を作れるなら、何がほしい？（プール・カフェなど）",
+  "もし夏休みが今の2倍になったら、何をして過ごす？",
+  "もし便利な道具を発明できるなら、何を作る？",
+  "もし1ヶ月どこでも住んでいいなら、どこで暮らす？",
+  "もし好きな映画・アニメ・ゲームの世界に入れるなら、どの世界に行く？",
+  "もし願いが3つ叶うなら、何をお願いする？",
+  "もしペットや動物と話せたら、まず何を聞く？",
+  "もし世界中どこへでも一瞬で行けるなら、まずどこへ行く？",
+  "もし1年間、好きなことだけして暮らせるお金があったら、何をする？"
 ];
 
 const DEFAULT_EN_TOPICS = [
@@ -673,6 +771,110 @@ document.getElementById('modeNumber').addEventListener('change', updateNameModeF
 document.getElementById('modeList').addEventListener('change', updateNameModeFields);
 document.getElementById('modeRoster').addEventListener('change', updateNameModeFields);
 document.getElementById('rosterInput').addEventListener('input', updateRosterCount);
+
+// ===== カウントダウンタイマー =====
+const TIMER_MIN = 1, TIMER_MAX = 600; // 1秒〜10分
+const timers = {
+  jp: { total: 60, remaining: 60, running: false, id: null },
+  en: { total: 60, remaining: 60, running: false, id: null }
+};
+
+function fmt(sec) {
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function renderTimer(key) {
+  const t = timers[key];
+  const el = document.getElementById(key + 'TimerTime');
+  el.textContent = fmt(t.remaining);
+  el.classList.toggle('running', t.running && t.remaining > 10);
+  el.classList.toggle('warning', t.running && t.remaining <= 10 && t.remaining > 0);
+  el.classList.toggle('finished', t.remaining === 0);
+  // プリセットのハイライト
+  document.querySelectorAll('#' + key + 'TimerPresets .timer-btn').forEach(b => {
+    const sec = { '30秒':30,'1分':60,'2分':120,'3分':180,'5分':300,
+                  '30s':30,'1min':60,'2min':120,'3min':180,'5min':300 }[b.textContent];
+    b.classList.toggle('active', !t.running && sec === t.total);
+  });
+}
+
+function setToggleLabel(key) {
+  const t = timers[key];
+  const btn = document.getElementById(key + 'TimerBtn');
+  const start = key === 'jp' ? '▶ スタート' : '▶ Start';
+  const pause = key === 'jp' ? '⏸ 一時停止' : '⏸ Pause';
+  btn.textContent = t.running ? pause : start;
+  btn.classList.toggle('pause', t.running);
+}
+
+function timerSet(key, sec) {
+  const t = timers[key];
+  timerStop(key);
+  t.total = Math.max(TIMER_MIN, Math.min(TIMER_MAX, sec));
+  t.remaining = t.total;
+  setToggleLabel(key);
+  renderTimer(key);
+}
+
+function timerAdjust(key, delta) {
+  const t = timers[key];
+  const base = t.running ? t.remaining : t.total;
+  const v = Math.max(TIMER_MIN, Math.min(TIMER_MAX, base + delta));
+  if (t.running) { t.remaining = v; }
+  else { t.total = v; t.remaining = v; }
+  renderTimer(key);
+}
+
+function timerStop(key) {
+  const t = timers[key];
+  if (t.id) { clearInterval(t.id); t.id = null; }
+  t.running = false;
+}
+
+function timerToggle(key) {
+  const t = timers[key];
+  if (t.running) { timerStop(key); setToggleLabel(key); renderTimer(key); return; }
+  if (t.remaining <= 0) t.remaining = t.total;
+  t.running = true;
+  setToggleLabel(key);
+  renderTimer(key);
+  t.id = setInterval(() => {
+    t.remaining--;
+    if (t.remaining <= 5 && t.remaining > 0) playTick();
+    if (t.remaining <= 0) {
+      t.remaining = 0;
+      timerStop(key);
+      setToggleLabel(key);
+      playAlarm();
+      launchConfetti();
+    }
+    renderTimer(key);
+  }, 1000);
+}
+
+function timerReset(key) {
+  const t = timers[key];
+  timerStop(key);
+  t.remaining = t.total;
+  setToggleLabel(key);
+  renderTimer(key);
+}
+
+function playAlarm() {
+  const ctx = getAudioCtx();
+  [0, 0.25, 0.5].forEach(d => {
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value = 880; osc.type = 'square';
+    const t = ctx.currentTime + d;
+    gain.gain.setValueAtTime(0.18, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+    osc.start(t); osc.stop(t + 0.2);
+  });
+}
+
+['jp', 'en'].forEach(k => { setToggleLabel(k); renderTimer(k); });
 
 function saveSettings() {
   const parse = (id) => document.getElementById(id).value.split('\n').map(s => s.trim()).filter(Boolean);
