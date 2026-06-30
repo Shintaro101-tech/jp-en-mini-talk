@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Talk 🇯🇵🇬🇧 日本語＆英語ミニトーク</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Baloo+2:wght@600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2af598 0%, #009efd 50%, #6a11cb 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 18px 60px;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 800;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.25);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .subtitle {
+    color: rgba(255,255,255,0.9);
+    font-size: 0.95rem;
+    margin-bottom: 28px;
+    text-align: center;
+  }
+
+  .section-label {
+    align-self: center;
+    width: 100%;
+    max-width: 620px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+    margin: 6px 0 14px;
+    padding-left: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+  }
+
+  .card {
+    background: rgba(255,255,255,0.96);
+    border-radius: 22px;
+    padding: 30px 26px;
+    margin-bottom: 22px;
+    width: 100%;
+    max-width: 620px;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.18);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+  }
+
+  .card.jp-topic::before   { background: linear-gradient(90deg, #f093fb, #f5576c, #fda085); }
+  .card.jp-name::before    { background: linear-gradient(90deg, #4facfe, #00f2fe, #43e97b); }
+  .card.en-topic::before   { background: linear-gradient(90deg, #f7971e, #ffd200, #21d4fd); }
+  .card.en-name::before    { background: linear-gradient(90deg, #5ee7df, #66a6ff, #b490ca); }
+
+  .card-icon { font-size: 2.3rem; margin-bottom: 8px; }
+
+  .card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #555;
+    margin-bottom: 18px;
+  }
+  .card-title .en { display:block; font-size:0.85rem; color:#8a8aa5; font-weight:700; margin-top:2px; }
+
+  .slot-window {
+    background: linear-gradient(180deg, #f8f9ff, #eef1ff);
+    border: 3px solid #e0e4f5;
+    border-radius: 16px;
+    padding: 24px 18px;
+    margin-bottom: 22px;
+    min-height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .slot-window.spinning { border-color: #a78bfa; }
+
+  .slot-text {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #4a4a6a;
+    line-height: 1.5;
+    transition: opacity 0.1s;
+  }
+  .slot-text.en-text { font-family: 'Baloo 2', 'M PLUS Rounded 1c', sans-serif; }
+  .slot-text.placeholder { color: #b0b0c8; font-weight: 400; font-size: 1.05rem; }
+  .slot-text.decided {
+    color: #6c2bd9;
+    animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  }
+  .name-slot .slot-text.decided { font-size: 2.4rem; color: #0891b2; }
+
+  @keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 34px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .btn:active { transform: scale(0.95); }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .btn-jp-topic { background: linear-gradient(135deg, #f093fb, #f5576c); box-shadow: 0 8px 22px rgba(245,87,108,0.4); }
+  .btn-en-topic { background: linear-gradient(135deg, #f7971e, #ffd200); color:#7a4a00; box-shadow: 0 8px 22px rgba(247,151,30,0.4); }
+  .btn-name     { background: linear-gradient(135deg, #4facfe, #00f2fe); box-shadow: 0 8px 22px rgba(79,172,254,0.4); }
+  .btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.05); }
+
+  .number-badge {
+    display: inline-block;
+    background: #a78bfa;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .en-topic .number-badge { background: #f59e0b; }
+  .name-slot .number-badge { background: #06b6d4; }
+
+  .confetti-container {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 1000;
+  }
+  .confetti {
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  .toolbar {
+    width: 100%;
+    max-width: 620px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .tool-btn {
+    background: rgba(255,255,255,0.25);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #fff;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 7px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .tool-btn:hover { background: rgba(255,255,255,0.4); }
+
+  footer { color: rgba(255,255,255,0.65); font-size: 0.8rem; margin-top: 14px; text-align:center; }
+
+  /* ===== 設定モーダル ===== */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 16px;
+    z-index: 2000;
+    overflow-y: auto;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 560px;
+    padding: 26px 24px 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .modal h2 { font-size: 1.3rem; color: #333; margin-bottom: 4px; }
+  .modal p.hint { font-size: 0.85rem; color: #888; margin-bottom: 18px; }
+  .modal .field { margin-bottom: 22px; }
+  .modal label { display:block; font-weight:700; color:#444; margin-bottom:8px; font-size:0.95rem; }
+  .modal textarea {
+    width: 100%;
+    min-height: 130px;
+    border: 2px solid #e0e4f5;
+    border-radius: 12px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    resize: vertical;
+  }
+  .modal input[type=number] {
+    width: 100px;
+    border: 2px solid #e0e4f5;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 1rem;
+  }
+  .modal .name-mode { display:flex; gap:16px; margin-bottom:10px; font-size:0.9rem; }
+  .modal .name-mode label { display:flex; align-items:center; gap:6px; font-weight:700; cursor:pointer; }
+  .modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:6px; }
+  .modal-actions .btn { padding: 11px 26px; font-size: 0.95rem; }
+  .btn-save { background: linear-gradient(135deg, #43e97b, #38f9d7); color:#0a5; }
+  .btn-cancel { background: #e5e7eb; color: #555; box-shadow:none; }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 1.45rem; }
+    .card { padding: 24px 16px; }
+    .slot-text { font-size: 1.1rem; }
+    .name-slot .slot-text.decided { font-size: 1.9rem; }
+    .btn { padding: 13px 26px; font-size: 0.98rem; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🎙️ Mini Talk 🇯🇵 ⇄ 🇬🇧</h1>
+<p class="subtitle">日本語と英語でミニトーク！ボタンを押してテーマと発表者を決めよう</p>
+
+<div class="toolbar">
+  <button class="tool-btn" onclick="openSettings()">⚙️ 設定</button>
+</div>
+
+<!-- ===== 日本語パート ===== -->
+<div class="section-label">🇯🇵 日本語ミニトーク</div>
+
+<div class="card jp-topic">
+  <div class="card-icon">🎰</div>
+  <div class="card-title">今日の日本語トピック</div>
+  <div class="slot-window" id="jpTopicSlot">
+    <div class="slot-text placeholder" id="jpTopicText">ボタンを押してね！</div>
+  </div>
+  <div class="number-badge" id="jpTopicBadge" style="display:none">No. --</div>
+  <br>
+  <button class="btn btn-jp-topic" id="jpTopicBtn" onclick="spin('jpTopic')">🎲 トピックを決める！</button>
+</div>
+
+<div class="card jp-name">
+  <div class="card-icon">💬</div>
+  <div class="card-title">今日はあなたの意見が聞きたい❤️</div>
+  <div class="slot-window name-slot" id="jpNameSlot">
+    <div class="slot-text placeholder" id="jpNameText">ボタンを押してね！</div>
+  </div>
+  <button class="btn btn-name" id="jpNameBtn" onclick="spin('jpName')">🙋 発表者を決める！</button>
+</div>
+
+<!-- ===== 英語パート ===== -->
+<div class="section-label">🇬🇧 English Mini Talk</div>
+
+<div class="card en-topic">
+  <div class="card-icon">🎰</div>
+  <div class="card-title">Today's English Topic
+    <span class="en">今日の英語トピック</span>
+  </div>
+  <div class="slot-window" id="enTopicSlot">
+    <div class="slot-text placeholder" id="enTopicText">Press the button!</div>
+  </div>
+  <div class="number-badge" id="enTopicBadge" style="display:none">No. --</div>
+  <br>
+  <button class="btn btn-en-topic" id="enTopicBtn" onclick="spin('enTopic')">🎲 Pick a topic!</button>
+</div>
+
+<div class="card en-name">
+  <div class="card-icon">💬</div>
+  <div class="card-title">We want to hear from YOU today❤️
+    <span class="en">今日はあなたの意見が聞きたい</span>
+  </div>
+  <div class="slot-window name-slot" id="enNameSlot">
+    <div class="slot-text placeholder" id="enNameText">Press the button!</div>
+  </div>
+  <button class="btn btn-name" id="enNameBtn" onclick="spin('enName')">🙋 Pick a speaker!</button>
+</div>
+
+<footer>JP &amp; EN Mini Talk App — 高校の授業をもっと楽しく</footer>
+
+<div class="confetti-container" id="confettiContainer"></div>
+
+<!-- ===== 設定モーダル ===== -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal">
+    <h2>⚙️ 設定</h2>
+    <p class="hint">トピックは1行に1つ。変更内容はこのブラウザに保存されます。</p>
+
+    <div class="field">
+      <label>🙋 発表者の決め方</label>
+      <div class="name-mode">
+        <label><input type="radio" name="nameMode" value="number" id="modeNumber"> 出席番号</label>
+        <label><input type="radio" name="nameMode" value="list" id="modeList"> 名前リスト</label>
+      </div>
+      <div id="numberField">
+        出席番号 1 〜 <input type="number" id="classSize" min="1" max="100" value="40"> 番
+      </div>
+      <div id="listField" style="display:none">
+        <label style="font-weight:400; font-size:0.85rem; color:#888; margin-bottom:6px;">
+          <input type="checkbox" id="numberNames" checked> 各行の先頭に出席番号を自動で付ける（1行目＝1番）
+        </label>
+        <textarea id="namesInput" placeholder="出席番号順に1行に1人ずつ&#10;例：&#10;田中&#10;佐藤&#10;山田"></textarea>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>🇯🇵 日本語トピック</label>
+      <textarea id="jpTopicsInput"></textarea>
+    </div>
+
+    <div class="field">
+      <label>🇬🇧 英語トピック</label>
+      <textarea id="enTopicsInput"></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeSettings()">キャンセル</button>
+      <button class="btn btn-save" onclick="saveSettings()">💾 保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== デフォルトデータ =====
+const DEFAULT_JP_TOPICS = [
+  "最近ハマっていること",
+  "好きな食べ物ベスト3",
+  "休日の過ごし方",
+  "行ってみたい国・場所",
+  "好きな音楽・アーティスト",
+  "おすすめのアニメ・漫画・本",
+  "小学生に戻れたら何をする？",
+  "宝くじで100万円当たったら何に使う？",
+  "無人島に一つだけ持っていくなら？",
+  "タイムマシンで過去と未来、どっちに行く？",
+  "自分を動物に例えると？",
+  "将来やってみたいこと・夢",
+  "最近うれしかったこと",
+  "好きな教科・苦手な教科",
+  "今ハマっている部活・習い事",
+  "朝型？夜型？",
+  "犬派？猫派？",
+  "きのこの山？たけのこの里？",
+  "もし一日だけ透明人間になれたら？",
+  "ちょっと自慢できること",
+  "最近見た映画・ドラマ・動画",
+  "好きな季節とその理由",
+  "スマホで一番使うアプリ",
+  "コンビニで必ず買うもの",
+  "自分の長所だと思うところ",
+  "自分なりのストレス解消法",
+  "修学旅行で行きたい場所",
+  "今ハマっている「推し」について語る",
+  "最近一番笑ったこと",
+  "学校に新しい教科を作るなら何？",
+  "夏休みにやりたいこと",
+  "もう一度行きたい思い出の場所",
+  "生まれ変わるなら何になりたい？",
+  "今ほしいものベスト3",
+  "10年後の自分はどうなっていたい？"
+];
+
+const DEFAULT_EN_TOPICS = [
+  "What is your favorite food?",
+  "What did you do last weekend?",
+  "What is your hobby?",
+  "What country do you want to visit?",
+  "Who is your favorite singer or band?",
+  "What is your favorite movie or anime?",
+  "Cats or dogs? Why?",
+  "What is your dream job?",
+  "What is your favorite season? Why?",
+  "What app do you use the most?",
+  "What is your favorite school subject?",
+  "What time do you usually get up?",
+  "What is your treasure?",
+  "If you had one million yen, what would you buy?",
+  "What is your favorite sport?",
+  "Summer or winter? Why?",
+  "What makes you happy?",
+  "What is your favorite Japanese food?",
+  "Where do you want to travel someday?",
+  "What is your special talent?",
+  "What did you eat for breakfast today?",
+  "What club are you in?",
+  "What is something you want to try?",
+  "If you could have any superpower, what would it be?",
+  "What is your favorite color? Why?",
+  "Tell us about your best friend.",
+  "What do you do on rainy days?",
+  "What is your favorite place in your town?",
+  "Describe yourself in one word.",
+  "What is the best thing about your school?",
+  "What is your favorite way to relax?",
+  "What do you want to be in the future?",
+  "What is a fun fact about you?",
+  "What is your favorite game?",
+  "If you could meet anyone, who would it be?"
+];
+
+// ===== 状態 =====
+const SLOTS = {
+  jpTopic: { kind: 'topic', lang: 'jp' },
+  enTopic: { kind: 'topic', lang: 'en' },
+  jpName:  { kind: 'name' },
+  enName:  { kind: 'name' }
+};
+
+let settings = loadSettings();
+
+function loadSettings() {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem('miniTalkSettings') || '{}'); } catch(e) {}
+  return {
+    jpTopics: s.jpTopics && s.jpTopics.length ? s.jpTopics : DEFAULT_JP_TOPICS.slice(),
+    enTopics: s.enTopics && s.enTopics.length ? s.enTopics : DEFAULT_EN_TOPICS.slice(),
+    nameMode: s.nameMode || 'number',
+    classSize: s.classSize || 40,
+    names: s.names && s.names.length ? s.names : [],
+    numberNames: s.numberNames !== false
+  };
+}
+
+function getNames() {
+  if (settings.nameMode === 'list' && settings.names.length) {
+    if (settings.numberNames) {
+      return settings.names.map((name, i) => (i + 1) + '番 ' + name);
+    }
+    return settings.names.slice();
+  }
+  const n = Math.max(1, Math.min(100, settings.classSize || 40));
+  return Array.from({length: n}, (_, i) => (i + 1) + '番');
+}
+
+function getItems(slotId) {
+  const cfg = SLOTS[slotId];
+  if (cfg.kind === 'name') return getNames();
+  return cfg.lang === 'jp' ? settings.jpTopics : settings.enTopics;
+}
+
+// ===== Web Audio API 効果音 =====
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx;
+function getAudioCtx() { if (!audioCtx) audioCtx = new AudioCtx(); return audioCtx; }
+
+function playTick() {
+  const ctx = getAudioCtx();
+  const osc = ctx.createOscillator(), gain = ctx.createGain();
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.frequency.value = 800 + Math.random() * 400; osc.type = 'sine';
+  gain.gain.setValueAtTime(0.08, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+  osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.05);
+}
+function playDecide() {
+  const ctx = getAudioCtx();
+  [523,659,784,1047].forEach((freq, i) => {
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value = freq; osc.type = 'sine';
+    const t = ctx.currentTime + i * 0.1;
+    gain.gain.setValueAtTime(0.15, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+    osc.start(t); osc.stop(t + 0.3);
+  });
+}
+function playFanfare() {
+  const ctx = getAudioCtx();
+  [392,523,659,784,1047].forEach((freq, i) => {
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value = freq; osc.type = 'triangle';
+    const t = ctx.currentTime + i * 0.12;
+    gain.gain.setValueAtTime(0.18, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+    osc.start(t); osc.stop(t + 0.4);
+  });
+}
+
+// ===== 紙吹雪 =====
+function launchConfetti() {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#f093fb','#f5576c','#fda085','#4facfe','#00f2fe','#43e97b','#ffd700','#ff6b6b'];
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + '%';
+    c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    c.style.width = (6 + Math.random() * 8) + 'px';
+    c.style.height = (6 + Math.random() * 8) + 'px';
+    c.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+    c.style.animationDelay = Math.random() * 0.5 + 's';
+    container.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
+// ===== スロット回転ロジック =====
+const spinning = {};
+
+function spin(slotId) {
+  if (spinning[slotId]) return;
+  const cfg = SLOTS[slotId];
+  const items = getItems(slotId);
+  if (!items.length) { alert('項目がありません。⚙️設定から追加してください。'); return; }
+
+  spinning[slotId] = true;
+  const textEl = document.getElementById(slotId + 'Text');
+  const slotEl = document.getElementById(slotId + 'Slot');
+  const btn    = document.getElementById(slotId + 'Btn');
+  const badge  = document.getElementById(slotId + 'Badge'); // topicのみ
+
+  const isEn = cfg.lang === 'en';
+  btn.disabled = true;
+  textEl.className = 'slot-text' + (isEn ? ' en-text' : '');
+  slotEl.classList.add('spinning');
+
+  let count = 0;
+  const totalTicks = 20 + Math.floor(Math.random() * 10);
+  let interval = 50;
+
+  function tick() {
+    textEl.textContent = items[Math.floor(Math.random() * items.length)];
+    playTick();
+    count++;
+
+    if (count >= totalTicks) {
+      const finalIdx = Math.floor(Math.random() * items.length);
+      textEl.textContent = items[finalIdx];
+      textEl.classList.add('decided');
+      slotEl.classList.remove('spinning');
+      btn.disabled = false;
+      spinning[slotId] = false;
+
+      if (cfg.kind === 'topic') {
+        badge.style.display = 'inline-block';
+        badge.textContent = 'No. ' + (finalIdx + 1);
+        playDecide();
+      } else {
+        playFanfare();
+      }
+      launchConfetti();
+      return;
+    }
+
+    if (count > totalTicks * 0.6) interval += 30;
+    else if (count > totalTicks * 0.4) interval += 10;
+    setTimeout(tick, interval);
+  }
+  tick();
+}
+
+// ===== 設定モーダル =====
+function openSettings() {
+  document.getElementById('jpTopicsInput').value = settings.jpTopics.join('\n');
+  document.getElementById('enTopicsInput').value = settings.enTopics.join('\n');
+  document.getElementById('classSize').value = settings.classSize;
+  document.getElementById('namesInput').value = settings.names.join('\n');
+  document.getElementById('numberNames').checked = settings.numberNames;
+  document.getElementById('modeNumber').checked = settings.nameMode === 'number';
+  document.getElementById('modeList').checked = settings.nameMode === 'list';
+  updateNameModeFields();
+  document.getElementById('settingsModal').classList.add('open');
+}
+function closeSettings() {
+  document.getElementById('settingsModal').classList.remove('open');
+}
+function updateNameModeFields() {
+  const isList = document.getElementById('modeList').checked;
+  document.getElementById('numberField').style.display = isList ? 'none' : 'block';
+  document.getElementById('listField').style.display = isList ? 'block' : 'none';
+}
+document.getElementById('modeNumber').addEventListener('change', updateNameModeFields);
+document.getElementById('modeList').addEventListener('change', updateNameModeFields);
+
+function saveSettings() {
+  const parse = (id) => document.getElementById(id).value.split('\n').map(s => s.trim()).filter(Boolean);
+  settings.jpTopics = parse('jpTopicsInput');
+  settings.enTopics = parse('enTopicsInput');
+  settings.names = parse('namesInput');
+  settings.classSize = Math.max(1, Math.min(100, parseInt(document.getElementById('classSize').value) || 40));
+  settings.nameMode = document.getElementById('modeList').checked ? 'list' : 'number';
+  settings.numberNames = document.getElementById('numberNames').checked;
+  if (!settings.jpTopics.length) settings.jpTopics = DEFAULT_JP_TOPICS.slice();
+  if (!settings.enTopics.length) settings.enTopics = DEFAULT_EN_TOPICS.slice();
+  try { localStorage.setItem('miniTalkSettings', JSON.stringify(settings)); } catch(e) {}
+  closeSettings();
+}
+
+document.getElementById('settingsModal').addEventListener('click', (e) => {
+  if (e.target.id === 'settingsModal') closeSettings();
+});
+</script>
+</body>
+</html>
