@@ -116,6 +116,16 @@
     animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
   }
   .name-slot .slot-text.decided { font-size: 2.4rem; color: #0891b2; }
+  .name-slot .slot-text.decided .furi {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0891b2;
+    opacity: 0.75;
+    margin-bottom: 2px;
+    letter-spacing: 1px;
+  }
+  .name-slot .slot-text.decided .main { display: block; }
 
   @keyframes popIn {
     0% { transform: scale(0.5); opacity: 0; }
@@ -330,6 +340,7 @@
       <div class="name-mode">
         <label><input type="radio" name="nameMode" value="number" id="modeNumber"> 出席番号</label>
         <label><input type="radio" name="nameMode" value="list" id="modeList"> 名前リスト</label>
+        <label><input type="radio" name="nameMode" value="roster" id="modeRoster"> 名簿</label>
       </div>
       <div id="numberField">
         出席番号 1 〜 <input type="number" id="classSize" min="1" max="100" value="40"> 番
@@ -339,6 +350,14 @@
           <input type="checkbox" id="numberNames" checked> 各行の先頭に出席番号を自動で付ける（1行目＝1番）
         </label>
         <textarea id="namesInput" placeholder="出席番号順に1行に1人ずつ&#10;例：&#10;田中&#10;佐藤&#10;山田"></textarea>
+      </div>
+      <div id="rosterField" style="display:none">
+        <p style="font-size:0.82rem; color:#888; line-height:1.6; margin-bottom:8px;">
+          Excelの <b>クラス / 出席番号 / 氏名 / ふりがな</b> の列をまとめてコピーし、下に貼り付けてください。<br>
+          （タブ・カンマ区切りに対応。先頭の見出し行は自動で除外されます）
+        </p>
+        <textarea id="rosterInput" placeholder="3	1	山田太郎	やまだ たろう&#10;3	2	佐藤花子	さとう はなこ&#10;4	1	鈴木一郎	すずき いちろう"></textarea>
+        <p id="rosterCount" style="font-size:0.8rem; color:#0891b2; font-weight:700; margin-top:6px;"></p>
       </div>
     </div>
 
@@ -456,11 +475,18 @@ function loadSettings() {
     nameMode: s.nameMode || 'number',
     classSize: s.classSize || 40,
     names: s.names && s.names.length ? s.names : [],
-    numberNames: s.numberNames !== false
+    numberNames: s.numberNames !== false,
+    roster: Array.isArray(s.roster) ? s.roster : []
   };
 }
 
 function getNames() {
+  if (settings.nameMode === 'roster' && settings.roster.length) {
+    return settings.roster.map(r => ({
+      main: (r.cls ? r.cls + '組 ' : '') + (r.no ? r.no + '番 ' : '') + r.name,
+      furi: r.furi || ''
+    }));
+  }
   if (settings.nameMode === 'list' && settings.names.length) {
     if (settings.numberNames) {
       return settings.names.map((name, i) => (i + 1) + '番 ' + name);
@@ -469,6 +495,23 @@ function getNames() {
   }
   const n = Math.max(1, Math.min(100, settings.classSize || 40));
   return Array.from({length: n}, (_, i) => (i + 1) + '番');
+}
+
+// 名簿テキスト（Excel貼り付け）を解析
+function parseRoster(text) {
+  return text.split('\n').map(line => {
+    const parts = (line.includes('\t') ? line.split('\t') : line.split(','))
+      .map(s => (s || '').trim());
+    let [cls, no, name, furi] = [parts[0]||'', parts[1]||'', parts[2]||'', parts[3]||''];
+    name = name.replace(/　/g, '');        // 氏名内の全角スペースを除去
+    furi = furi.replace(/　/g, ' ').trim(); // ふりがなの全角スペースは半角に
+    return { cls: cls.replace(/[^0-9]/g, ''), no: no.replace(/[^0-9]/g, ''), name, furi };
+  }).filter(r => r.name && r.name !== '氏名' && !/^Lesson/i.test(r.name));
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 function getItems(slotId) {
@@ -558,14 +601,22 @@ function spin(slotId) {
   const totalTicks = 20 + Math.floor(Math.random() * 10);
   let interval = 50;
 
+  const textOf = (it) => (it && typeof it === 'object') ? it.main : it;
+
   function tick() {
-    textEl.textContent = items[Math.floor(Math.random() * items.length)];
+    textEl.textContent = textOf(items[Math.floor(Math.random() * items.length)]);
     playTick();
     count++;
 
     if (count >= totalTicks) {
       const finalIdx = Math.floor(Math.random() * items.length);
-      textEl.textContent = items[finalIdx];
+      const item = items[finalIdx];
+      if (item && typeof item === 'object' && item.furi) {
+        textEl.innerHTML = '<span class="furi">' + esc(item.furi) + '</span>' +
+                           '<span class="main">' + esc(item.main) + '</span>';
+      } else {
+        textEl.textContent = textOf(item);
+      }
       textEl.classList.add('decided');
       slotEl.classList.remove('spinning');
       btn.disabled = false;
@@ -596,29 +647,41 @@ function openSettings() {
   document.getElementById('classSize').value = settings.classSize;
   document.getElementById('namesInput').value = settings.names.join('\n');
   document.getElementById('numberNames').checked = settings.numberNames;
+  document.getElementById('rosterInput').value = settings.roster
+    .map(r => [r.cls, r.no, r.name, r.furi].join('\t')).join('\n');
   document.getElementById('modeNumber').checked = settings.nameMode === 'number';
   document.getElementById('modeList').checked = settings.nameMode === 'list';
+  document.getElementById('modeRoster').checked = settings.nameMode === 'roster';
   updateNameModeFields();
+  updateRosterCount();
   document.getElementById('settingsModal').classList.add('open');
 }
 function closeSettings() {
   document.getElementById('settingsModal').classList.remove('open');
 }
 function updateNameModeFields() {
-  const isList = document.getElementById('modeList').checked;
-  document.getElementById('numberField').style.display = isList ? 'none' : 'block';
-  document.getElementById('listField').style.display = isList ? 'block' : 'none';
+  const mode = document.querySelector('input[name="nameMode"]:checked').value;
+  document.getElementById('numberField').style.display = mode === 'number' ? 'block' : 'none';
+  document.getElementById('listField').style.display = mode === 'list' ? 'block' : 'none';
+  document.getElementById('rosterField').style.display = mode === 'roster' ? 'block' : 'none';
+}
+function updateRosterCount() {
+  const n = parseRoster(document.getElementById('rosterInput').value).length;
+  document.getElementById('rosterCount').textContent = n ? ('✅ ' + n + '名 読み込み') : '';
 }
 document.getElementById('modeNumber').addEventListener('change', updateNameModeFields);
 document.getElementById('modeList').addEventListener('change', updateNameModeFields);
+document.getElementById('modeRoster').addEventListener('change', updateNameModeFields);
+document.getElementById('rosterInput').addEventListener('input', updateRosterCount);
 
 function saveSettings() {
   const parse = (id) => document.getElementById(id).value.split('\n').map(s => s.trim()).filter(Boolean);
   settings.jpTopics = parse('jpTopicsInput');
   settings.enTopics = parse('enTopicsInput');
   settings.names = parse('namesInput');
+  settings.roster = parseRoster(document.getElementById('rosterInput').value);
   settings.classSize = Math.max(1, Math.min(100, parseInt(document.getElementById('classSize').value) || 40));
-  settings.nameMode = document.getElementById('modeList').checked ? 'list' : 'number';
+  settings.nameMode = document.querySelector('input[name="nameMode"]:checked').value;
   settings.numberNames = document.getElementById('numberNames').checked;
   if (!settings.jpTopics.length) settings.jpTopics = DEFAULT_JP_TOPICS.slice();
   if (!settings.enTopics.length) settings.enTopics = DEFAULT_EN_TOPICS.slice();
