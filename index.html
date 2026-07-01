@@ -564,9 +564,13 @@ let settings = loadSettings();
 function loadSettings() {
   let s = {};
   try { s = JSON.parse(localStorage.getItem('miniTalkSettings') || '{}'); } catch(e) {}
+  // トピックは「自分で編集した（customJp/customEn）」ときだけ保存版を使い、
+  // それ以外は常にコードの最新デフォルトを使う（トピック更新が自動反映される）
   return {
-    jpTopics: s.jpTopics && s.jpTopics.length ? s.jpTopics : DEFAULT_JP_TOPICS.slice(),
-    enTopics: s.enTopics && s.enTopics.length ? s.enTopics : DEFAULT_EN_TOPICS.slice(),
+    jpTopics: (s.customJp && Array.isArray(s.jpTopics) && s.jpTopics.length) ? s.jpTopics : DEFAULT_JP_TOPICS.slice(),
+    enTopics: (s.customEn && Array.isArray(s.enTopics) && s.enTopics.length) ? s.enTopics : DEFAULT_EN_TOPICS.slice(),
+    customJp: !!s.customJp,
+    customEn: !!s.customEn,
     nameMode: s.nameMode || 'number',
     classSize: s.classSize || 40,
     names: s.names && s.names.length ? s.names : [],
@@ -903,6 +907,9 @@ function saveSettings() {
   settings.numberNames = document.getElementById('numberNames').checked;
   if (!settings.jpTopics.length) settings.jpTopics = DEFAULT_JP_TOPICS.slice();
   if (!settings.enTopics.length) settings.enTopics = DEFAULT_EN_TOPICS.slice();
+  // デフォルトと違う場合のみ「編集済み」とみなして保存版を優先する
+  settings.customJp = JSON.stringify(settings.jpTopics) !== JSON.stringify(DEFAULT_JP_TOPICS);
+  settings.customEn = JSON.stringify(settings.enTopics) !== JSON.stringify(DEFAULT_EN_TOPICS);
   try { localStorage.setItem('miniTalkSettings', JSON.stringify(settings)); } catch(e) {}
   closeSettings();
 }
