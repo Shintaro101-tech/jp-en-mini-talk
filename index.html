@@ -116,6 +116,7 @@
     padding: 9px 18px; border-radius: 999px;
     cursor: pointer; transition: all .2s;
   }
+  .tool-btn { white-space: nowrap; }
   .tool-btn:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.6); }
 
   /* ===== メイン（PC：日本語・英語を上下2段、各段は「トピック｜発表者」） ===== */
@@ -499,6 +500,53 @@
 
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+  /* ===== トピック登録モーダル ===== */
+  .tm-tabs { display: flex; gap: 4px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .tm-tab {
+    display: flex; align-items: center; gap: 8px;
+    border: none; background: transparent; cursor: pointer;
+    font-family: inherit; font-size: 0.98rem; font-weight: 700; color: var(--muted);
+    padding: 10px 18px 12px; margin-bottom: -1px; border-bottom: 3px solid transparent;
+  }
+  .tm-tab { white-space: nowrap; }
+  .tm-tab:hover { color: var(--ink); }
+  .tm-tab.active.jp { color: var(--jp); border-bottom-color: var(--jp); }
+  .tm-tab.active.en { color: var(--en); border-bottom-color: var(--en); }
+  .tm-tab-count { font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+  .tm-layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 28px; margin-bottom: 18px; }
+  .tm-paste textarea { min-height: 250px; }
+  .tm-msg { font-size: 0.85rem; font-weight: 700; color: var(--brand-shinkai); margin-top: 10px; min-height: 1.3em; line-height: 1.5; }
+  .tm-msg.warn { color: var(--danger); }
+  .tm-list {
+    list-style: none; max-height: 52vh; overflow: auto;
+    border: 1px solid var(--line); border-radius: 12px;
+  }
+  .tm-list li {
+    display: grid; grid-template-columns: 34px minmax(0, 1fr) 36px; align-items: start; gap: 4px;
+    padding: 4px 6px; border-bottom: 1px solid var(--line);
+  }
+  .tm-list li:last-child { border-bottom: none; }
+  .tm-no { font-family: 'Lexend', sans-serif; font-size: 0.75rem; color: var(--muted); text-align: right; padding-top: 10px; }
+  .tm-list textarea.tm-item {
+    min-height: 0; resize: none; overflow: hidden;
+    background: transparent; border-color: transparent; border-radius: 8px;
+    padding: 6px 9px; font-size: 0.92rem; line-height: 1.6;
+  }
+  .tm-list textarea.tm-item:hover { border-color: var(--line); }
+  .tm-list textarea.tm-item:focus { background: var(--surface); border-color: var(--brand-shinkai); }
+  .tm-list .cm-row-del { margin-top: 4px; }
+  .tm-list li.tm-empty { display: block; padding: 28px 16px; text-align: center; color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+  .tm-list li.tm-new { animation: cmFlash 1.6s ease-out; }
+  .set-note { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.7; }
+  @media (max-width: 900px) {
+    .tm-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .tm-paste textarea { min-height: 130px; }
+  }
+  @media (max-width: 600px) {
+    .tm-tab { padding: 10px 12px 12px; }
+    .tm-tab-word { display: none; }
+  }
+
   /* ===== 和訳トグル ===== */
   .gloss-toggle {
     position: absolute; top: 0; right: 0;
@@ -557,6 +605,8 @@
     .brand-sub .nw { display: inline-block; }
     .header-actions { width: 100%; justify-content: space-between; }
     .class-bar select { min-width: 0; max-width: 170px; }
+    .toolbar { flex-wrap: wrap; gap: 6px; }
+    .tool-btn { padding: 8px 12px; font-size: 0.8rem; }
     .page-main { padding: 22px 14px 0; gap: 26px; }
     .card { padding: 22px 18px 24px; }
     .slot-window { min-height: 104px; padding: 22px 16px; }
@@ -580,6 +630,7 @@
       </div>
       <div class="toolbar">
         <button class="tool-btn" onclick="openClassModal()">クラス登録</button>
+        <button class="tool-btn" onclick="openTopicModal()">トピック登録</button>
         <button class="tool-btn" onclick="openHelp()">使い方</button>
         <button class="tool-btn" onclick="openSettings()">設定</button>
       </div>
@@ -702,20 +753,21 @@
 <div class="modal-overlay" id="helpModal">
   <div class="modal">
     <h2>使い方</h2>
-    <p class="hint">はじめての方へ。3ステップで使えます。</p>
+    <p class="hint">はじめての方へ。何も登録しなくても、すぐに使えます。</p>
     <ol class="help-steps">
-      <li><b>クラス登録</b>でクラスを作り、生徒を登録（Excelのひな形で一括取り込みもOK。登録しなければ出席番号で選びます）。トピックはそのまま使えます。</li>
-      <li><b>トピックを決める</b>でお題をスロットで決定、<b>発表者を決める</b>で話す人をランダムに選出。</li>
+      <li><b>クラス登録</b>でクラスを作り、生徒を登録（Excelのひな形で一括取り込みもOK）。登録しなければ出席番号で選びます。</li>
+      <li><b>トピック登録</b>で日本語・英語のお題を追加・修正・削除（リストをまとめて貼り付けOK）。最初から日本語50題・英語30題が入っています。</li>
+      <li><b>トピックを決める</b>でお題を、<b>発表者を決める</b>で話す人を、スロットでランダムに選びます。</li>
       <li><b>タイマー</b>（1秒〜10分）で話す時間を計れます。一度出たお題・人は、しばらく出ません。</li>
     </ol>
     <p style="font-size:0.88rem;color:var(--ink-2);line-height:1.7;margin-top:12px;text-align:left;">
-      ・複数クラスを登録して、画面上の「CLASS」で切替。<br>
-      ・英語トピックの和訳は、カード右上の「和訳」スイッチで表示／非表示。<br>
+      ・複数のクラスを登録して、画面上の「CLASS」で切り替えられます。<br>
+      ・英語のお題は、末尾に（和訳）を付けておくと、カード右上の「和訳」スイッチで表示／非表示できます。<br>
       ・日本語・英語のパートは、見出しの右の「隠す」ボタンで隠せます（「表示する」で元に戻ります）。<br>
-      ・設定は「設定」から<b>書き出し／読み込み</b>でき、別の端末へ移せます。
+      ・「設定」から、データの<b>書き出し／読み込み</b>（別の端末へ移す）と<b>消去</b>ができます。
     </p>
     <div class="help-note">
-      入力した名簿・設定は<b>この端末のブラウザ内だけ</b>に保存され、外部サーバーには送信されません。共用PCでは、授業後に「クラス登録」から消すか、ご自身の端末でお使いください。
+      入力した名簿・トピックは<b>この端末のブラウザ内だけ</b>に保存され、外部サーバーには送信されません。共用PCでは、授業後に「設定」→「すべてのデータを消去」で消すか、ご自身の端末でお使いください。
     </div>
     <div class="modal-actions">
       <button class="btn btn-save" onclick="closeHelp()">とじる</button>
@@ -783,35 +835,73 @@
   </div>
 </div>
 
+<!-- ===== トピック登録モーダル ===== -->
+<div class="modal-overlay" id="topicModal">
+  <div class="modal modal-wide" role="dialog" aria-labelledby="tmTitle">
+    <h2 id="tmTitle">トピック登録</h2>
+    <p class="hint">ミニトークのお題を登録します。日本語と英語は別々のリストです（最初から日本語50題・英語30題が入っています）。</p>
+
+    <div class="tm-tabs" role="tablist">
+      <button type="button" role="tab" class="tm-tab jp" id="tmTabJp" onclick="tmSwitch('jp')">日本語<span class="tm-tab-word">トピック</span> <span class="tm-tab-count" id="tmCountJp"></span></button>
+      <button type="button" role="tab" class="tm-tab en" id="tmTabEn" onclick="tmSwitch('en')">英語<span class="tm-tab-word">トピック</span> <span class="tm-tab-count" id="tmCountEn"></span></button>
+    </div>
+
+    <div class="tm-layout">
+      <section class="tm-paste">
+        <div class="cm-step-head"><span class="cm-num">1</span>まとめて貼り付け</div>
+        <p class="cm-tip">Excel・Word・メモなどから、<b>1行に1つ</b>のリストをコピーして貼り付けてください。空の行・行頭の番号や「・」・登録済みのお題は自動で除きます。</p>
+        <textarea id="tmPaste" aria-label="貼り付けるトピック"></textarea>
+        <p class="cm-tip" id="tmGlossTip" style="margin-top:8px;">英語は末尾に（和訳）を付けると、和訳スイッチで表示／非表示できます。Excelで「英語｜和訳」の2列をコピーした場合も、自動でこの形にします。</p>
+        <div class="cm-tools" style="margin-top:10px;">
+          <button type="button" class="cm-tool primary" onclick="tmAddPasted(false)">リストに追加</button>
+          <button type="button" class="cm-tool" onclick="tmAddPasted(true)">今のリストと入れ替える</button>
+        </div>
+        <p class="tm-msg" id="tmMsg" role="status"></p>
+      </section>
+
+      <section class="tm-listbox">
+        <div class="cm-step-head"><span class="cm-num">2</span>登録中のトピック <span class="cm-count" id="tmCount"></span></div>
+        <p class="cm-tip">文字をクリックすると、その場で直せます。<b>×</b>で削除、Enterで次の行へ。</p>
+        <ol class="tm-list" id="tmList"></ol>
+        <div class="cm-row-actions">
+          <button type="button" class="timer-btn" onclick="tmAddOne()">＋1つ追加</button>
+          <button type="button" class="timer-btn" onclick="tmResetDefault()">最初のトピックに戻す</button>
+          <button type="button" class="timer-btn timer-reset" onclick="tmClear()">すべて削除</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeTopicModal()">キャンセル</button>
+      <button class="btn btn-save" onclick="saveTopicModal()">保存</button>
+    </div>
+  </div>
+</div>
+
 <!-- ===== 設定モーダル ===== -->
 <div class="modal-overlay" id="settingsModal">
   <div class="modal">
     <h2>設定</h2>
-    <p class="hint">トピックの編集と、設定の書き出し／読み込みができます。クラスと生徒は、画面上部の「クラス登録」から。</p>
+    <p class="hint">クラス・生徒は「クラス登録」、お題は「トピック登録」から。ここでは、データの引き継ぎと消去ができます。</p>
 
     <div class="field">
-      <label>日本語トピック <button type="button" class="reset-link" onclick="resetTopics('jp')">最新に戻す</button></label>
-      <textarea id="jpTopicsInput"></textarea>
-    </div>
-
-    <div class="field">
-      <label>英語トピック <button type="button" class="reset-link" onclick="resetTopics('en')">最新に戻す</button></label>
-      <textarea id="enTopicsInput"></textarea>
-    </div>
-
-    <div class="field">
-      <label>設定のバックアップ・引き継ぎ</label>
+      <label>バックアップ・引き継ぎ</label>
       <div class="class-edit-row">
         <button type="button" class="timer-btn" onclick="exportSettings()">書き出し</button>
         <button type="button" class="timer-btn" onclick="document.getElementById('importFile').click()">読み込み</button>
         <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importSettings(event)">
       </div>
-      <p style="font-size:0.8rem;color:var(--muted);margin-top:6px;">設定（クラス名簿・トピックなど）をファイルに保存して、別の端末へ移したり同僚に渡せます。※書き出しは保存済みの内容です。</p>
+      <p class="set-note">クラス・名簿・トピックなどを1つのファイルに保存して、別の端末へ移せます。読み込むと、この端末の内容は置き換わります。書き出したファイルには名簿が含まれるので、取り扱いにご注意ください。</p>
+    </div>
+
+    <div class="field" style="border-bottom:none;padding-bottom:0;">
+      <label>この端末のデータを消す</label>
+      <p class="set-note" style="margin:0 0 10px;">共用PCで使ったあとなどに。クラス・名簿・トピック・表示の設定をすべて消して、最初の状態に戻します。</p>
+      <button type="button" class="cm-del-class" onclick="eraseAllData()">すべてのデータを消去</button>
     </div>
 
     <div class="modal-actions">
-      <button class="btn btn-cancel" onclick="closeSettings()">キャンセル</button>
-      <button class="btn btn-save" onclick="saveSettings()">保存</button>
+      <button class="btn btn-save" onclick="closeSettings()">とじる</button>
     </div>
   </div>
 </div>
@@ -1103,7 +1193,7 @@ function spin(slotId) {
   if (spinning[slotId]) return;
   const cfg = SLOTS[slotId];
   const items = getItems(slotId);
-  if (!items.length) { alert('項目がありません。「設定」から追加してください。'); return; }
+  if (!items.length) { alert('項目がありません。「トピック登録」から追加してください。'); return; }
 
   const key = histKey(cfg, slotId);
   const elig = eligibleIndices(items, key);
@@ -1655,10 +1745,210 @@ function zipStore(files) {
   return new Blob(parts.concat(central, [end]), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 }
 
+// ===== トピック登録モーダル =====
+let tmData = { jp: [], en: [] };   // 編集中のリスト（保存時に settings へ反映）
+let tmLang = 'jp';
+let tmSnapshot = '';
+const TM_DEFAULTS = { jp: DEFAULT_JP_TOPICS, en: DEFAULT_EN_TOPICS };
+const TM_NAME = { jp: '日本語', en: '英語' };
+const hasJa = (t) => /[぀-ヿ㐀-鿿]/.test(t);
+
+function tmClean(list) { return list.map(x => String(x).trim()).filter(Boolean); }
+function tmState() { return JSON.stringify({ jp: tmClean(tmData.jp), en: tmClean(tmData.en) }); }
+
+function openTopicModal(lang) {
+  tmData = { jp: settings.jpTopics.slice(), en: settings.enTopics.slice() };
+  tmSnapshot = tmState();
+  document.getElementById('tmPaste').value = '';
+  document.getElementById('topicModal').classList.add('open');
+  tmSwitch(lang || tmLang, true);
+}
+function closeTopicModal(force) {
+  if (!force) {
+    tmCommit();
+    if (tmState() !== tmSnapshot && !confirm('保存していない変更があります。保存せずに閉じますか？')) return;
+  }
+  document.getElementById('topicModal').classList.remove('open');
+}
+function saveTopicModal() {
+  tmCommit();
+  const jp = tmClean(tmData.jp), en = tmClean(tmData.en);
+  const empty = [!jp.length && '日本語', !en.length && '英語'].filter(Boolean);
+  if (empty.length && !confirm(empty.join('・') + 'のトピックが0件です。0件では使えないため、最初から入っているトピックに戻して保存します。よろしいですか？')) return;
+  settings.jpTopics = jp.length ? jp : DEFAULT_JP_TOPICS.slice();
+  settings.enTopics = en.length ? en : DEFAULT_EN_TOPICS.slice();
+  // デフォルトと違う場合のみ「編集済み」とみなして保存版を優先する
+  settings.customJp = JSON.stringify(settings.jpTopics) !== JSON.stringify(DEFAULT_JP_TOPICS);
+  settings.customEn = JSON.stringify(settings.enTopics) !== JSON.stringify(DEFAULT_EN_TOPICS);
+  persist();
+  pickHistory.jpTopic = []; pickHistory.enTopic = [];   // お題が変わったので履歴をリセット
+  closeTopicModal(true);
+}
+
+// 画面のリスト → 編集中データ
+function tmCommit() {
+  tmData[tmLang] = Array.from(document.querySelectorAll('#tmList .tm-item'), t => t.value);
+}
+function tmSwitch(lang, noCommit) {
+  if (!noCommit) tmCommit();
+  tmData[tmLang] = tmData[tmLang].filter(x => x.trim());
+  tmLang = lang;
+  ['jp', 'en'].forEach(k => {
+    const tab = document.getElementById(k === 'jp' ? 'tmTabJp' : 'tmTabEn');
+    tab.classList.toggle('active', k === lang);
+    tab.setAttribute('aria-selected', String(k === lang));
+  });
+  document.getElementById('tmPaste').placeholder = lang === 'jp'
+    ? '例：\n好きな季節とその理由\n最近うれしかったこと\n行ってみたい場所'
+    : '例：\nTell me about your favorite season.（好きな季節）\nWhat did you do last weekend?（先週末にしたこと）\nWhere do you want to go?（行ってみたい場所）';
+  document.getElementById('tmGlossTip').style.display = lang === 'en' ? '' : 'none';
+  tmMsg('');
+  tmRenderList();
+}
+function tmRenderList(flashFrom, flashCount) {
+  const list = document.getElementById('tmList');
+  const items = tmData[tmLang];
+  if (!items.length) {
+    list.innerHTML = '<li class="tm-empty">まだトピックがありません。<br>左に貼り付けるか、「＋1つ追加」で入力してください。</li>';
+  } else {
+    list.innerHTML = items.map((t, i) =>
+      '<li><span class="tm-no">' + (i + 1) + '</span>' +
+      '<textarea class="tm-item" rows="1" aria-label="トピック ' + (i + 1) + '">' + esc(t) + '</textarea>' +
+      '<button type="button" class="cm-row-del" onclick="tmDel(this)" aria-label="このトピックを削除">×</button></li>'
+    ).join('');
+  }
+  list.querySelectorAll('.tm-item').forEach(tmAutoSize);
+  if (flashFrom != null) {
+    const lis = list.querySelectorAll('li');
+    const end = flashCount ? Math.min(lis.length, flashFrom + flashCount) : lis.length;
+    for (let i = flashFrom; i < end; i++) lis[i].classList.add('tm-new');
+    if (lis[flashFrom]) lis[flashFrom].scrollIntoView({ block: 'nearest' });
+  }
+  tmUpdateCount();
+}
+function tmAutoSize(el) { el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; }
+function tmRenumber() {
+  document.querySelectorAll('#tmList li').forEach((li, i) => {
+    const no = li.querySelector('.tm-no'); if (no) no.textContent = i + 1;
+    const ta = li.querySelector('.tm-item'); if (ta) ta.setAttribute('aria-label', 'トピック ' + (i + 1));
+  });
+}
+function tmUpdateCount() {
+  const cur = Array.from(document.querySelectorAll('#tmList .tm-item')).filter(t => t.value.trim()).length;
+  const n = { jp: tmClean(tmData.jp).length, en: tmClean(tmData.en).length };
+  n[tmLang] = cur;
+  document.getElementById('tmCount').textContent = cur + '件';
+  document.getElementById('tmCountJp').textContent = n.jp + '件';
+  document.getElementById('tmCountEn').textContent = n.en + '件';
+}
+function tmMsg(text, warn) {
+  const m = document.getElementById('tmMsg');
+  m.textContent = text;
+  m.classList.toggle('warn', !!warn);
+}
+
+// 貼り付けたテキスト → トピックの配列（空行・行頭の番号や記号を除く）
+function tmParse(text, lang) {
+  return String(text).replace(/\r/g, '').split('\n').map(line => {
+    const cells = line.split('\t').map(c => c.trim().replace(/^"(.*)"$/, '$1').trim()).filter(Boolean);
+    if (cells.length > 1 && /^[0-9０-９]{1,3}[.．)）]?$/.test(cells[0])) cells.shift();   // 番号の列
+    let t;
+    if (lang === 'en' && cells.length === 2 && !hasJa(cells[0]) && hasJa(cells[1])) {
+      t = cells[0] + '（' + cells[1].replace(/^[（(]|[）)]$/g, '') + '）';                  // 英語｜和訳 の2列
+    } else {
+      t = cells.join(' ');
+    }
+    return t.replace(/^(?:[・•●○◆■\-*]|[0-9０-９]{1,3}[.．)）](?![0-9０-９])|[(（][0-9０-９]{1,3}[)）]|[①-⑳])\s*/, '').trim();
+  }).filter(Boolean);
+}
+function tmAddPasted(replace) {
+  tmCommit();
+  const box = document.getElementById('tmPaste');
+  const lines = tmParse(box.value, tmLang);
+  if (!lines.length) { tmMsg('貼り付ける内容がありません。左の欄にリストを貼り付けてください。', true); return; }
+  if (replace) {
+    const cur = tmClean(tmData[tmLang]).length;
+    if (cur && !confirm('今の' + TM_NAME[tmLang] + 'トピック ' + cur + '件を消して、貼り付けた内容に入れ替えますか？（「保存」を押すまで確定しません）')) return;
+    tmData[tmLang] = [];
+  }
+  const list = tmData[tmLang].filter(x => x.trim());
+  const have = new Set(list.map(x => x.trim()));
+  const start = list.length;
+  let dup = 0;
+  lines.forEach(l => { if (have.has(l)) dup++; else { have.add(l); list.push(l); } });
+  tmData[tmLang] = list;
+  box.value = '';
+  tmRenderList(start);
+  const added = list.length - start;
+  tmMsg((replace ? added + '件に入れ替えました' : added + '件 追加しました') +
+        (dup ? '（' + dup + '件は登録済みのため省きました）' : '') + '。「保存」で確定します。');
+}
+function tmAddOne() {
+  tmCommit();
+  tmData[tmLang] = tmData[tmLang].filter(x => x.trim());
+  tmData[tmLang].push('');
+  tmRenderList(tmData[tmLang].length - 1);
+  const items = document.querySelectorAll('#tmList .tm-item');
+  items[items.length - 1].focus();
+}
+function tmDel(btn) {
+  btn.closest('li').remove();
+  if (!document.querySelector('#tmList .tm-item')) { tmData[tmLang] = []; tmRenderList(); return; }
+  tmRenumber();
+  tmUpdateCount();
+}
+function tmResetDefault() {
+  const def = TM_DEFAULTS[tmLang];
+  if (!confirm('最初から入っている' + TM_NAME[tmLang] + 'トピック（' + def.length + '件）に戻しますか？今のリストは消えます（「保存」を押すまで確定しません）。')) return;
+  tmData[tmLang] = def.slice();
+  tmRenderList();
+  tmMsg('最初のトピック ' + def.length + '件に戻しました。「保存」で確定します。');
+}
+function tmClear() {
+  tmCommit();
+  const n = tmClean(tmData[tmLang]).length;
+  if (n && !confirm(TM_NAME[tmLang] + 'トピック ' + n + '件をすべて削除しますか？（「保存」を押すまで確定しません）')) return;
+  tmData[tmLang] = [];
+  tmRenderList();
+}
+
+(function () {
+  const list = document.getElementById('tmList');
+  list.addEventListener('input', (e) => {
+    if (e.target.classList.contains('tm-item')) { tmAutoSize(e.target); tmUpdateCount(); }
+  });
+  // Enter で次の行へ（最後の行なら1行追加）。改行は入れない
+  list.addEventListener('keydown', (e) => {
+    const t = e.target;
+    if (e.key !== 'Enter' || e.isComposing || e.shiftKey || !t.classList.contains('tm-item')) return;
+    e.preventDefault();
+    const next = t.closest('li').nextElementSibling;
+    const inp = next && next.querySelector('.tm-item');
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    else tmAddOne();
+  });
+  // 1つの欄に複数行を貼り付けたら、行ごとに分けて差し込む
+  list.addEventListener('paste', (e) => {
+    const t = e.target;
+    if (!t.classList.contains('tm-item')) return;
+    const text = (e.clipboardData || window.clipboardData).getData('text') || '';
+    if (!/\n/.test(text.replace(/\r/g, '').replace(/\n+$/, ''))) return;
+    e.preventDefault();
+    const lines = tmParse(text, tmLang);
+    if (!lines.length) return;
+    tmCommit();
+    const items = Array.from(document.querySelectorAll('#tmList .tm-item'));
+    let idx = items.indexOf(t);
+    const arr = tmData[tmLang];
+    if (!arr[idx].trim()) arr.splice(idx, 1, ...lines);
+    else { arr.splice(idx + 1, 0, ...lines); idx++; }
+    tmRenderList(idx, lines.length);
+    tmMsg(lines.length + '件 貼り付けました。「保存」で確定します。');
+  });
+})();
+
 // ===== 設定モーダル =====
 function openSettings() {
-  document.getElementById('jpTopicsInput').value = settings.jpTopics.join('\n');
-  document.getElementById('enTopicsInput').value = settings.enTopics.join('\n');
   document.getElementById('settingsModal').classList.add('open');
 }
 function closeSettings() {
@@ -1704,12 +1994,6 @@ function toggleSection(k) {
   else settings.hideEn = !settings.hideEn;
   persist();
   applySections();
-}
-
-// ===== トピックを最新（デフォルト）に戻す =====
-function resetTopics(lang) {
-  if (lang === 'jp') document.getElementById('jpTopicsInput').value = DEFAULT_JP_TOPICS.join('\n');
-  else document.getElementById('enTopicsInput').value = DEFAULT_EN_TOPICS.join('\n');
 }
 
 // ===== 設定の書き出し／読み込み =====
@@ -1845,19 +2129,10 @@ function playAlarm() {
 
 ['jp', 'en'].forEach(k => { setToggleLabel(k); renderTimer(k); });
 
-function saveSettings() {
-  const parse = (id) => document.getElementById(id).value.split('\n').map(s => s.trim()).filter(Boolean);
-  settings.jpTopics = parse('jpTopicsInput');
-  settings.enTopics = parse('enTopicsInput');
-  if (!settings.jpTopics.length) settings.jpTopics = DEFAULT_JP_TOPICS.slice();
-  if (!settings.enTopics.length) settings.enTopics = DEFAULT_EN_TOPICS.slice();
-  // デフォルトと違う場合のみ「編集済み」とみなして保存版を優先する
-  settings.customJp = JSON.stringify(settings.jpTopics) !== JSON.stringify(DEFAULT_JP_TOPICS);
-  settings.customEn = JSON.stringify(settings.enTopics) !== JSON.stringify(DEFAULT_EN_TOPICS);
-  persist();
-  // プールが変わったので履歴をリセット
-  pickHistory.jpTopic = []; pickHistory.enTopic = [];
-  closeSettings();
+function eraseAllData() {
+  if (!confirm('この端末に保存されている、クラス・名簿・トピック・表示の設定をすべて消去します。\n元に戻すことはできません（必要なら先に「書き出し」で保存してください）。\n\n消去しますか？')) return;
+  try { localStorage.removeItem('miniTalkSettings'); } catch (e) {}
+  location.reload();
 }
 
 document.getElementById('settingsModal').addEventListener('click', (e) => {
