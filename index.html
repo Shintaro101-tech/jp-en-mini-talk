@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mini Talk 🇯🇵🇬🇧 日本語＆英語ミニトーク</title>
+<meta name="description" content="日本語と英語のミニトークを、スロットで楽しく。トピックと発表者をランダムに決め、カウントダウンタイマー付き。高校の英語授業や朝の会に。名簿は端末内のみ保存で安心・無料。">
+<meta name="theme-color" content="#009efd">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mini Talk 🇯🇵⇄🇬🇧 日本語＆英語ミニトーク">
+<meta property="og:description" content="トピックと発表者をスロットでランダムに。タイマー付きで、高校の英語授業や朝の会に。クラス名簿も登録でき、名簿は端末内のみ保存で安心・無料。">
+<meta property="og:url" content="https://shintaro101-tech.github.io/jp-en-mini-talk/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mini Talk 🇯🇵⇄🇬🇧 日本語＆英語ミニトーク">
+<meta name="twitter:description" content="トピックと発表者をスロットでランダムに。タイマー付き・名簿登録可・無料。高校の英語授業や朝の会に。">
 <style>
   /* ユニバーサルデザイン書体：日本語=BIZ UDPゴシック、英語=Lexend（読書効率向け） */
   @import url('https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Lexend:wght@400;500;700&display=swap');
@@ -308,6 +318,41 @@
   .timer-main.pause { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
   .timer-reset { background: #e5e7eb; color: #555; }
 
+  /* ===== クラス選択バー・公開整備 ===== */
+  .class-bar {
+    width: 100%; max-width: 620px;
+    display: flex; align-items: center; gap: 8px;
+    color: #fff; font-weight: 700; font-size: 0.95rem;
+    margin: 0 0 16px; padding: 10px 14px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 16px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.15);
+  }
+  .class-bar select, .modal select {
+    font-family: inherit; font-size: 0.95rem; font-weight: 700;
+    padding: 6px 10px; border-radius: 10px; border: 1px solid #cdd3ee;
+    background: #fff; color: #4a4a6a; cursor: pointer; max-width: 72%;
+  }
+  .class-edit-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .reset-link {
+    border: none; background: #eef1ff; color: #6c5fd0;
+    font-family: inherit; font-weight: 700; font-size: 0.72rem;
+    padding: 3px 8px; border-radius: 12px; cursor: pointer; margin-left: 6px;
+  }
+  .reset-link:hover { background: #dde3ff; }
+  footer { line-height: 1.7; }
+  footer a { color: rgba(255,255,255,0.95); font-weight: 700; }
+  .footer-main { font-weight: 800; color: rgba(255,255,255,0.8); }
+  .footer-sub { font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-top: 3px; }
+  .help-steps { text-align: left; padding-left: 20px; }
+  .help-steps li { margin: 8px 0; line-height: 1.6; color: #444; }
+  .help-note {
+    background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px;
+    padding: 12px 14px; font-size: 0.86rem; color: #166534; line-height: 1.6;
+    margin-top: 14px; text-align: left;
+  }
+
   @media (max-width: 480px) {
     h1 { font-size: 1.45rem; }
     .card { padding: 24px 16px; }
@@ -323,10 +368,17 @@
 <p class="subtitle">日本語と英語でミニトーク！ボタンを押してテーマと発表者を決めよう</p>
 
 <div class="toolbar">
+  <button class="tool-btn" onclick="openHelp()">ℹ️ 使い方</button>
   <button class="tool-btn" onclick="openSettings()">⚙️ 設定</button>
 </div>
 
+<div class="class-bar" id="classBar">
+  <span class="class-bar-label">👥 クラス：</span>
+  <select id="mainClassSelect" onchange="switchClass(this.value)"></select>
+</div>
+
 <!-- ===== 日本語パート ===== -->
+<div id="jpSection">
 <div class="section-label">🇯🇵 日本語ミニトーク</div>
 
 <div class="card jp-topic">
@@ -365,8 +417,10 @@
   </div>
   <button class="btn btn-name" id="jpNameBtn" onclick="spin('jpName')">🙋 発表者を決める！</button>
 </div>
+</div><!-- /jpSection -->
 
 <!-- ===== 英語パート ===== -->
+<div id="enSection">
 <div class="section-label">🇬🇧 English Mini Talk</div>
 
 <div class="card en-topic">
@@ -409,19 +463,64 @@
   </div>
   <button class="btn btn-name" id="enNameBtn" onclick="spin('enName')">🙋 Pick a speaker!</button>
 </div>
+</div><!-- /enSection -->
 
-<footer>JP &amp; EN Mini Talk App — 高校の授業をもっと楽しく</footer>
+<footer>
+  <div class="footer-main">🎙️ JP &amp; EN Mini Talk — 日本語＆英語ミニトーク</div>
+  <div class="footer-sub">
+    高校の英語授業・朝の会に／無料で使えます
+    <a href="https://github.com/Shintaro101-tech/jp-en-mini-talk" target="_blank" rel="noopener">GitHub</a>
+    ・<a href="https://github.com/Shintaro101-tech/jp-en-mini-talk/issues" target="_blank" rel="noopener">感想・不具合の連絡</a>
+  </div>
+  <div class="footer-sub">入力した名簿・設定はこの端末のブラウザ内のみに保存され、外部には送信されません。</div>
+  <div class="footer-sub">© 2026 Shintaro Horikawa ・ MIT License</div>
+</footer>
 
 <div class="confetti-container" id="confettiContainer"></div>
+
+<!-- ===== 使い方モーダル ===== -->
+<div class="modal-overlay" id="helpModal">
+  <div class="modal">
+    <h2>ℹ️ 使い方</h2>
+    <p class="hint">はじめての方へ。3ステップで使えます。</p>
+    <ol class="help-steps">
+      <li><b>⚙️設定</b>で自分のクラスを登録（出席番号だけでもOK／名簿を貼り付けると氏名・ふりがな表示）。トピックはそのまま使えます。</li>
+      <li><b>🎲 トピックを決める</b>でお題をスロットで決定、<b>🙋 発表者を決める</b>で話す人をランダムに選出。</li>
+      <li><b>タイマー</b>（1秒〜10分）で話す時間を計れます。一度出たお題・人は、しばらく出ません。</li>
+    </ol>
+    <p style="font-size:0.88rem;color:#555;line-height:1.7;margin-top:12px;text-align:left;">
+      ・複数クラスを登録して、画面上の「👥 クラス」で切替。<br>
+      ・「日本語のみ／英語のみ」に表示を切替可。<br>
+      ・設定は⚙️から<b>書き出し／読み込み</b>でき、別の端末へ移せます。
+    </p>
+    <div class="help-note">
+      🔒 入力した名簿・設定は<b>この端末のブラウザ内だけ</b>に保存され、外部サーバーには送信されません。共用PCでは、授業後に⚙️設定から消すか、ご自身の端末でお使いください。
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-save" onclick="closeHelp()">とじる</button>
+    </div>
+  </div>
+</div>
 
 <!-- ===== 設定モーダル ===== -->
 <div class="modal-overlay" id="settingsModal">
   <div class="modal">
     <h2>⚙️ 設定</h2>
-    <p class="hint">トピックは1行に1つ。変更内容はこのブラウザに保存されます。</p>
+    <p class="hint">変更内容はこのブラウザに保存されます。複数クラスの登録や、設定の書き出し／読み込みもできます。</p>
 
     <div class="field">
-      <label>🙋 発表者の決め方</label>
+      <label>👥 クラス（発表者セット）</label>
+      <div class="class-edit-row">
+        <select id="classSelect" onchange="onClassSelectChange()"></select>
+        <button type="button" class="timer-btn" onclick="addClass()">＋追加</button>
+        <button type="button" class="timer-btn" onclick="renameClass()">名前変更</button>
+        <button type="button" class="timer-btn timer-reset" onclick="deleteClass()">削除</button>
+      </div>
+      <p style="font-size:0.8rem;color:#888;margin-top:6px;">複数クラスを登録でき、メイン画面でワンタップ切替。下の設定は「選択中のクラス」に保存されます。</p>
+    </div>
+
+    <div class="field">
+      <label>🙋 発表者の決め方（選択中のクラス）</label>
       <div class="name-mode">
         <label><input type="radio" name="nameMode" value="number" id="modeNumber"> 出席番号</label>
         <label><input type="radio" name="nameMode" value="list" id="modeList"> 名前リスト</label>
@@ -447,13 +546,32 @@
     </div>
 
     <div class="field">
-      <label>🇯🇵 日本語トピック</label>
+      <label>🌐 表示する言語</label>
+      <div class="name-mode">
+        <label><input type="radio" name="langMode" value="both" id="langBoth"> 日本語＋英語</label>
+        <label><input type="radio" name="langMode" value="en" id="langEn"> 英語のみ</label>
+        <label><input type="radio" name="langMode" value="jp" id="langJp"> 日本語のみ</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>🇯🇵 日本語トピック <button type="button" class="reset-link" onclick="resetTopics('jp')">⟲ 最新に戻す</button></label>
       <textarea id="jpTopicsInput"></textarea>
     </div>
 
     <div class="field">
-      <label>🇬🇧 英語トピック</label>
+      <label>🇬🇧 英語トピック <button type="button" class="reset-link" onclick="resetTopics('en')">⟲ 最新に戻す</button></label>
       <textarea id="enTopicsInput"></textarea>
+    </div>
+
+    <div class="field">
+      <label>💾 設定のバックアップ・引き継ぎ</label>
+      <div class="class-edit-row">
+        <button type="button" class="timer-btn" onclick="exportSettings()">⬇️ 書き出し</button>
+        <button type="button" class="timer-btn" onclick="document.getElementById('importFile').click()">⬆️ 読み込み</button>
+        <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importSettings(event)">
+      </div>
+      <p style="font-size:0.8rem;color:#888;margin-top:6px;">設定（クラス名簿・トピックなど）をファイルに保存して、別の端末へ移したり同僚に渡せます。※書き出しは保存済みの内容です。</p>
     </div>
 
     <div class="modal-actions">
@@ -561,9 +679,40 @@ const SLOTS = {
 
 let settings = loadSettings();
 
+// 1クラス分（発表者セット）の値を整える
+function normalizeClass(c) {
+  c = c || {};
+  return {
+    name: (c.name && String(c.name).trim()) || 'クラス',
+    nameMode: ['number','list','roster'].includes(c.nameMode) ? c.nameMode : 'number',
+    classSize: Math.max(1, Math.min(100, parseInt(c.classSize) || 40)),
+    names: Array.isArray(c.names) ? c.names : [],
+    numberNames: c.numberNames !== false,
+    roster: Array.isArray(c.roster) ? c.roster : []
+  };
+}
+
 function loadSettings() {
   let s = {};
   try { s = JSON.parse(localStorage.getItem('miniTalkSettings') || '{}'); } catch(e) {}
+
+  // クラス（発表者セット）：新形式があればそれを、なければ旧形式（単一クラス）から移行
+  let classes;
+  if (Array.isArray(s.classes) && s.classes.length) {
+    classes = s.classes.map(normalizeClass);
+  } else {
+    classes = [ normalizeClass({
+      name: 'クラス1',
+      nameMode: s.nameMode || 'number',
+      classSize: s.classSize || 40,
+      names: s.names || [],
+      numberNames: s.numberNames !== false,
+      roster: s.roster || []
+    }) ];
+  }
+  let activeClass = Number.isInteger(s.activeClass) ? s.activeClass : 0;
+  if (activeClass < 0 || activeClass >= classes.length) activeClass = 0;
+
   // トピックは「自分で編集した（customJp/customEn）」ときだけ保存版を使い、
   // それ以外は常にコードの最新デフォルトを使う（トピック更新が自動反映される）
   return {
@@ -571,28 +720,30 @@ function loadSettings() {
     enTopics: (s.customEn && Array.isArray(s.enTopics) && s.enTopics.length) ? s.enTopics : DEFAULT_EN_TOPICS.slice(),
     customJp: !!s.customJp,
     customEn: !!s.customEn,
-    nameMode: s.nameMode || 'number',
-    classSize: s.classSize || 40,
-    names: s.names && s.names.length ? s.names : [],
-    numberNames: s.numberNames !== false,
-    roster: Array.isArray(s.roster) ? s.roster : []
+    langMode: ['both','en','jp'].includes(s.langMode) ? s.langMode : 'both',
+    classes: classes,
+    activeClass: activeClass
   };
 }
 
+function activeCls() { return settings.classes[settings.activeClass] || settings.classes[0]; }
+function persist() { try { localStorage.setItem('miniTalkSettings', JSON.stringify(settings)); } catch(e) {} }
+
 function getNames() {
-  if (settings.nameMode === 'roster' && settings.roster.length) {
-    return settings.roster.map(r => ({
+  const c = activeCls();
+  if (c.nameMode === 'roster' && c.roster.length) {
+    return c.roster.map(r => ({
       main: (r.cls ? r.cls + '組 ' : '') + (r.no ? r.no + '番 ' : '') + r.name,
       furi: r.furi || ''
     }));
   }
-  if (settings.nameMode === 'list' && settings.names.length) {
-    if (settings.numberNames) {
-      return settings.names.map((name, i) => (i + 1) + '番 ' + name);
+  if (c.nameMode === 'list' && c.names.length) {
+    if (c.numberNames) {
+      return c.names.map((name, i) => (i + 1) + '番 ' + name);
     }
-    return settings.names.slice();
+    return c.names.slice();
   }
-  const n = Math.max(1, Math.min(100, settings.classSize || 40));
+  const n = Math.max(1, Math.min(100, c.classSize || 40));
   return Array.from({length: n}, (_, i) => (i + 1) + '番');
 }
 
@@ -758,24 +909,143 @@ function spin(slotId) {
   tick();
 }
 
-// ===== 設定モーダル =====
-function openSettings() {
-  document.getElementById('jpTopicsInput').value = settings.jpTopics.join('\n');
-  document.getElementById('enTopicsInput').value = settings.enTopics.join('\n');
-  document.getElementById('classSize').value = settings.classSize;
-  document.getElementById('namesInput').value = settings.names.join('\n');
-  document.getElementById('numberNames').checked = settings.numberNames;
-  document.getElementById('rosterInput').value = settings.roster
+// ===== 設定モーダル：クラス管理 =====
+let modalClasses = [];   // 編集中のクラス配列（保存時にsettingsへ反映）
+let modalActive = 0;     // 編集中のクラスのインデックス
+
+function classFieldsToObj() {
+  return normalizeClass({
+    name: (modalClasses[modalActive] && modalClasses[modalActive].name) || 'クラス',
+    nameMode: document.querySelector('input[name="nameMode"]:checked').value,
+    classSize: parseInt(document.getElementById('classSize').value) || 40,
+    names: document.getElementById('namesInput').value.split('\n').map(s => s.trim()).filter(Boolean),
+    numberNames: document.getElementById('numberNames').checked,
+    roster: parseRoster(document.getElementById('rosterInput').value)
+  });
+}
+function saveClassFields(i) { modalClasses[i] = classFieldsToObj(); }
+function loadClassFields(i) {
+  const c = modalClasses[i];
+  document.getElementById('modeNumber').checked = c.nameMode === 'number';
+  document.getElementById('modeList').checked = c.nameMode === 'list';
+  document.getElementById('modeRoster').checked = c.nameMode === 'roster';
+  document.getElementById('classSize').value = c.classSize;
+  document.getElementById('numberNames').checked = c.numberNames;
+  document.getElementById('namesInput').value = c.names.join('\n');
+  document.getElementById('rosterInput').value = c.roster
     .map(r => [r.cls, r.no, r.name, r.furi].join('\t')).join('\n');
-  document.getElementById('modeNumber').checked = settings.nameMode === 'number';
-  document.getElementById('modeList').checked = settings.nameMode === 'list';
-  document.getElementById('modeRoster').checked = settings.nameMode === 'roster';
   updateNameModeFields();
   updateRosterCount();
+}
+function renderSettingsClassSelect() {
+  const sel = document.getElementById('classSelect');
+  sel.innerHTML = modalClasses.map((c, i) => '<option value="' + i + '">' + esc(c.name) + '</option>').join('');
+  sel.value = String(modalActive);
+}
+function onClassSelectChange() {
+  saveClassFields(modalActive);
+  modalActive = parseInt(document.getElementById('classSelect').value) || 0;
+  loadClassFields(modalActive);
+}
+function addClass() {
+  saveClassFields(modalActive);
+  modalClasses.push(normalizeClass({ name: 'クラス' + (modalClasses.length + 1) }));
+  modalActive = modalClasses.length - 1;
+  renderSettingsClassSelect();
+  loadClassFields(modalActive);
+}
+function renameClass() {
+  const cur = modalClasses[modalActive].name;
+  const nn = prompt('クラスの名前を入力してください（例：1年3組）', cur);
+  if (nn && nn.trim()) { modalClasses[modalActive].name = nn.trim(); renderSettingsClassSelect(); }
+}
+function deleteClass() {
+  if (modalClasses.length <= 1) { alert('クラスは最低1つ必要です。'); return; }
+  if (!confirm('「' + modalClasses[modalActive].name + '」を削除しますか？')) return;
+  modalClasses.splice(modalActive, 1);
+  modalActive = 0;
+  renderSettingsClassSelect();
+  loadClassFields(modalActive);
+}
+
+// ===== 設定モーダル =====
+function openSettings() {
+  modalClasses = JSON.parse(JSON.stringify(settings.classes));
+  modalActive = Math.min(settings.activeClass, modalClasses.length - 1);
+  renderSettingsClassSelect();
+  loadClassFields(modalActive);
+  document.getElementById('jpTopicsInput').value = settings.jpTopics.join('\n');
+  document.getElementById('enTopicsInput').value = settings.enTopics.join('\n');
+  document.getElementById('langBoth').checked = settings.langMode === 'both';
+  document.getElementById('langEn').checked = settings.langMode === 'en';
+  document.getElementById('langJp').checked = settings.langMode === 'jp';
   document.getElementById('settingsModal').classList.add('open');
 }
 function closeSettings() {
   document.getElementById('settingsModal').classList.remove('open');
+}
+
+// ===== 使い方モーダル =====
+function openHelp() { document.getElementById('helpModal').classList.add('open'); }
+function closeHelp() { document.getElementById('helpModal').classList.remove('open'); }
+
+// ===== クラス切替・言語表示 =====
+function renderMainClassSelect() {
+  const sel = document.getElementById('mainClassSelect');
+  sel.innerHTML = settings.classes.map((c, i) => '<option value="' + i + '">' + esc(c.name) + '</option>').join('');
+  sel.value = String(settings.activeClass);
+}
+function resetNameSlots() {
+  const set = (id, txt) => { const t = document.getElementById(id); t.className = 'slot-text placeholder'; t.textContent = txt; };
+  set('jpNameText', 'ボタンを押してね！');
+  set('enNameText', 'Press the button!');
+}
+function switchClass(v) {
+  settings.activeClass = Math.max(0, Math.min(settings.classes.length - 1, parseInt(v) || 0));
+  persist();
+  pickHistory.names = [];     // クラスが変わったら発表者の履歴をリセット
+  resetNameSlots();
+}
+function applyLangMode() {
+  const m = settings.langMode;
+  document.getElementById('jpSection').style.display = (m === 'en') ? 'none' : '';
+  document.getElementById('enSection').style.display = (m === 'jp') ? 'none' : '';
+}
+
+// ===== トピックを最新（デフォルト）に戻す =====
+function resetTopics(lang) {
+  if (lang === 'jp') document.getElementById('jpTopicsInput').value = DEFAULT_JP_TOPICS.join('\n');
+  else document.getElementById('enTopicsInput').value = DEFAULT_EN_TOPICS.join('\n');
+}
+
+// ===== 設定の書き出し／読み込み =====
+function exportSettings() {
+  persist();
+  const data = localStorage.getItem('miniTalkSettings') || '{}';
+  const blob = new Blob([data], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'mini-talk-settings.json';
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+}
+function importSettings(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function () {
+    try {
+      const obj = JSON.parse(reader.result);
+      if (typeof obj !== 'object' || obj === null) throw 0;
+      if (!confirm('この端末の現在の設定を、読み込む内容で置き換えます。よろしいですか？')) { ev.target.value = ''; return; }
+      localStorage.setItem('miniTalkSettings', JSON.stringify(obj));
+      location.reload();
+    } catch (e) {
+      alert('読み込めませんでした。Mini Talk で書き出したファイルを選んでください。');
+    }
+    ev.target.value = '';
+  };
+  reader.readAsText(file);
 }
 function updateNameModeFields() {
   const mode = document.querySelector('input[name="nameMode"]:checked').value;
@@ -897,26 +1167,37 @@ function playAlarm() {
 ['jp', 'en'].forEach(k => { setToggleLabel(k); renderTimer(k); });
 
 function saveSettings() {
+  saveClassFields(modalActive);
+  settings.classes = modalClasses.map(normalizeClass);
+  settings.activeClass = Math.min(modalActive, settings.classes.length - 1);
   const parse = (id) => document.getElementById(id).value.split('\n').map(s => s.trim()).filter(Boolean);
   settings.jpTopics = parse('jpTopicsInput');
   settings.enTopics = parse('enTopicsInput');
-  settings.names = parse('namesInput');
-  settings.roster = parseRoster(document.getElementById('rosterInput').value);
-  settings.classSize = Math.max(1, Math.min(100, parseInt(document.getElementById('classSize').value) || 40));
-  settings.nameMode = document.querySelector('input[name="nameMode"]:checked').value;
-  settings.numberNames = document.getElementById('numberNames').checked;
   if (!settings.jpTopics.length) settings.jpTopics = DEFAULT_JP_TOPICS.slice();
   if (!settings.enTopics.length) settings.enTopics = DEFAULT_EN_TOPICS.slice();
   // デフォルトと違う場合のみ「編集済み」とみなして保存版を優先する
   settings.customJp = JSON.stringify(settings.jpTopics) !== JSON.stringify(DEFAULT_JP_TOPICS);
   settings.customEn = JSON.stringify(settings.enTopics) !== JSON.stringify(DEFAULT_EN_TOPICS);
-  try { localStorage.setItem('miniTalkSettings', JSON.stringify(settings)); } catch(e) {}
+  settings.langMode = document.querySelector('input[name="langMode"]:checked').value;
+  persist();
+  // プールが変わったので履歴をリセット
+  pickHistory.names = []; pickHistory.jpTopic = []; pickHistory.enTopic = [];
+  renderMainClassSelect();
+  applyLangMode();
+  resetNameSlots();
   closeSettings();
 }
 
 document.getElementById('settingsModal').addEventListener('click', (e) => {
   if (e.target.id === 'settingsModal') closeSettings();
 });
+document.getElementById('helpModal').addEventListener('click', (e) => {
+  if (e.target.id === 'helpModal') closeHelp();
+});
+
+// ===== 初期表示 =====
+renderMainClassSelect();
+applyLangMode();
 </script>
 </body>
 </html>
