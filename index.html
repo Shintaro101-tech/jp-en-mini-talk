@@ -79,7 +79,13 @@
   .dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
   .dots .d-jp { background: var(--brand-akagawara); }
   .dots .d-en { background: var(--brand-mizu); }
-  .brand-sub { margin-top: 8px; font-size: 0.85rem; color: rgba(255,255,255,0.75); }
+  .brand { display: flex; align-items: center; gap: 22px; }
+  .brand-logo { display: block; height: 72px; width: auto; }
+  .brand-sub {
+    font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.75);
+    padding-left: 22px; border-left: 1px solid rgba(255,255,255,0.25);
+  }
+  .brand-sub .nw { display: block; }
   .nw { display: inline-block; }
 
   .header-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -542,7 +548,10 @@
   /* ===== スマホ ===== */
   @media (max-width: 600px) {
     .header-inner { padding: 18px 16px; gap: 14px; }
-    .brand-mark { font-size: 1.6rem; }
+    .brand { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .brand-logo { height: 50px; }
+    .brand-sub { padding-left: 0; border-left: none; line-height: 1.5; }
+    .brand-sub .nw { display: inline-block; }
     .header-actions { width: 100%; justify-content: space-between; }
     .class-bar select { min-width: 0; max-width: 170px; }
     .page-main { padding: 22px 14px 0; gap: 26px; }
@@ -558,8 +567,8 @@
 <header class="site-header">
   <div class="header-inner">
     <div class="brand">
-      <h1 class="brand-mark">Mini Talk<span class="dots" aria-hidden="true"><i class="d-jp"></i><i class="d-en"></i></span></h1>
-      <p class="brand-sub"><span class="nw">日本語と英語のミニトーク</span> <span class="nw">― テーマと発表者をランダムに</span></p>
+      <h1 class="brand-mark"><img class="brand-logo" src="logo.png" alt="Mini Talk" width="764" height="180"></h1>
+      <p class="brand-sub"><span class="nw">日本語と英語のミニトーク</span> <span class="nw">テーマと発表者をランダムに</span></p>
     </div>
     <div class="header-actions">
       <div class="class-bar" id="classBar">
