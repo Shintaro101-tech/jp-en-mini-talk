@@ -33,10 +33,6 @@
 `index.html` 1ファイルだけでできています（外部ライブラリ・サーバー不要）。
 リポジトリをフォークして GitHub Pages を有効にすれば、自分専用版を公開できます。
 
-## 感想・不具合の連絡
-
-[Issues](https://github.com/Shintaro101-tech/jp-en-mini-talk/issues) からお気軽にどうぞ。
-
 ## ライセンス
 
 [MIT License](LICENSE) © 2026 Shintaro Horikawa
