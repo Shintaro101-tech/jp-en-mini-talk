@@ -537,6 +537,15 @@
   .tm-list .cm-row-del { margin-top: 4px; }
   .tm-list li.tm-empty { display: block; padding: 28px 16px; text-align: center; color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
   .tm-list li.tm-new { animation: cmFlash 1.6s ease-out; }
+  .tm-auto {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+    background: var(--brand-shinkai-light); border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 12px;
+  }
+  .tm-auto .cm-tool { white-space: nowrap; }
+  .tm-auto .cm-tool:disabled { opacity: .6; cursor: wait; }
+  .tm-auto-note { flex: 1 1 260px; font-size: 0.8rem; color: var(--ink-2); line-height: 1.6; }
+  .tm-auto-note small { display: block; color: var(--muted); font-size: 0.74rem; margin-top: 2px; }
   .set-note { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.7; }
   @media (max-width: 900px) {
     .tm-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -743,7 +752,7 @@
   <div class="footer-sub">
     高校の英語授業・朝の会などに／無料で使えます
   </div>
-  <div class="footer-sub">入力した名簿・設定はこの端末のブラウザ内のみに保存され、外部には送信されません。</div>
+  <div class="footer-sub">名簿・設定はこの端末のブラウザ内のみに保存され、名簿が外部に送信されることはありません。</div>
   <div class="footer-sub">© 2026 Shintaro Horikawa ・ MIT License</div>
 </footer>
 
@@ -762,12 +771,12 @@
     </ol>
     <p style="font-size:0.88rem;color:var(--ink-2);line-height:1.7;margin-top:12px;text-align:left;">
       ・複数のクラスを登録して、画面上の「CLASS」で切り替えられます。<br>
-      ・英語のお題は、末尾に（和訳）を付けておくと、カード右上の「和訳」スイッチで表示／非表示できます。<br>
+      ・英語のお題は、トピック登録の「和訳を自動で付ける」で和訳を付けられます。和訳はカード右上の「和訳」スイッチで表示／非表示。<br>
       ・日本語・英語のパートは、見出しの右の「隠す」ボタンで隠せます（「表示する」で元に戻ります）。<br>
       ・「設定」から、データの<b>書き出し／読み込み</b>（別の端末へ移す）と<b>消去</b>ができます。
     </p>
     <div class="help-note">
-      入力した名簿・トピックは<b>この端末のブラウザ内だけ</b>に保存され、外部サーバーには送信されません。共用PCでは、授業後に「設定」→「すべてのデータを消去」で消すか、ご自身の端末でお使いください。
+      名簿・トピックは<b>この端末のブラウザ内だけ</b>に保存され、名簿が外部に送信されることはありません（英語トピックの「和訳を自動で付ける」を使うと、ブラウザによってはお題の英文だけが翻訳サービスに送られます）。共用PCでは、授業後に「設定」→「すべてのデータを消去」で消すか、ご自身の端末でお使いください。
     </div>
     <div class="modal-actions">
       <button class="btn btn-save" onclick="closeHelp()">とじる</button>
@@ -842,8 +851,8 @@
     <p class="hint">ミニトークのお題を登録します。日本語と英語は別々のリストです（最初から日本語50題・英語30題が入っています）。</p>
 
     <div class="tm-tabs" role="tablist">
-      <button type="button" role="tab" class="tm-tab jp" id="tmTabJp" onclick="tmSwitch('jp')">日本語<span class="tm-tab-word">トピック</span> <span class="tm-tab-count" id="tmCountJp"></span></button>
-      <button type="button" role="tab" class="tm-tab en" id="tmTabEn" onclick="tmSwitch('en')">英語<span class="tm-tab-word">トピック</span> <span class="tm-tab-count" id="tmCountEn"></span></button>
+      <button type="button" role="tab" class="tm-tab jp" id="tmTabJp" onclick="tmSwitch('jp')"><span>日本語<span class="tm-tab-word">トピック</span></span> <span class="tm-tab-count" id="tmCountJp"></span></button>
+      <button type="button" role="tab" class="tm-tab en" id="tmTabEn" onclick="tmSwitch('en')"><span>英語<span class="tm-tab-word">トピック</span></span> <span class="tm-tab-count" id="tmCountEn"></span></button>
     </div>
 
     <div class="tm-layout">
@@ -851,7 +860,7 @@
         <div class="cm-step-head"><span class="cm-num">1</span>まとめて貼り付け</div>
         <p class="cm-tip">Excel・Word・メモなどから、<b>1行に1つ</b>のリストをコピーして貼り付けてください。空の行・行頭の番号や「・」・登録済みのお題は自動で除きます。</p>
         <textarea id="tmPaste" aria-label="貼り付けるトピック"></textarea>
-        <p class="cm-tip" id="tmGlossTip" style="margin-top:8px;">英語は末尾に（和訳）を付けると、和訳スイッチで表示／非表示できます。Excelで「英語｜和訳」の2列をコピーした場合も、自動でこの形にします。</p>
+        <p class="cm-tip" id="tmGlossTip" style="margin-top:8px;">英語だけを貼り付けて大丈夫です。右の「和訳を自動で付ける」で和訳を付けられます（自分で末尾に（和訳）を書いてもOK。Excelの「英語｜和訳」の2列も自動でこの形にします）。和訳は「和訳」スイッチで表示／非表示できます。</p>
         <div class="cm-tools" style="margin-top:10px;">
           <button type="button" class="cm-tool primary" onclick="tmAddPasted(false)">リストに追加</button>
           <button type="button" class="cm-tool" onclick="tmAddPasted(true)">今のリストと入れ替える</button>
@@ -862,6 +871,11 @@
       <section class="tm-listbox">
         <div class="cm-step-head"><span class="cm-num">2</span>登録中のトピック <span class="cm-count" id="tmCount"></span></div>
         <p class="cm-tip">文字をクリックすると、その場で直せます。<b>×</b>で削除、Enterで次の行へ。</p>
+        <div class="tm-auto" id="tmAutoBox">
+          <button type="button" class="cm-tool primary" id="tmAutoBtn" onclick="tmAutoGloss()">和訳を自動で付ける</button>
+          <span class="tm-auto-note">英語だけのお題に、機械翻訳で（和訳）を付けます。おかしな訳は、その場で直してから保存してください。
+            <small>Chromeでは端末内で翻訳します。それ以外のブラウザでは、お題の英文だけを無料の翻訳サービス（MyMemory）に送って翻訳します。</small></span>
+        </div>
         <ol class="tm-list" id="tmList"></ol>
         <div class="cm-row-actions">
           <button type="button" class="timer-btn" onclick="tmAddOne()">＋1つ追加</button>
@@ -1764,6 +1778,7 @@ function openTopicModal(lang) {
   tmSwitch(lang || tmLang, true);
 }
 function closeTopicModal(force) {
+  if (tmTranslating) return;
   if (!force) {
     tmCommit();
     if (tmState() !== tmSnapshot && !confirm('保存していない変更があります。保存せずに閉じますか？')) return;
@@ -1802,6 +1817,7 @@ function tmSwitch(lang, noCommit) {
     ? '例：\n好きな季節とその理由\n最近うれしかったこと\n行ってみたい場所'
     : '例：\nTell me about your favorite season.（好きな季節）\nWhat did you do last weekend?（先週末にしたこと）\nWhere do you want to go?（行ってみたい場所）';
   document.getElementById('tmGlossTip').style.display = lang === 'en' ? '' : 'none';
+  document.getElementById('tmAutoBox').style.display = lang === 'en' ? '' : 'none';
   tmMsg('');
   tmRenderList();
 }
@@ -1904,6 +1920,88 @@ function tmResetDefault() {
   tmRenderList();
   tmMsg('最初のトピック ' + def.length + '件に戻しました。「保存」で確定します。');
 }
+// ===== 英語トピックに和訳を自動で付ける =====
+// まずブラウザ内蔵の翻訳（Chrome の Translator API：端末内で翻訳）を使い、
+// 使えないブラウザでは、お題の英文だけを無料の翻訳サービス MyMemory に送る。
+let tmTranslating = false;
+async function tmGetTranslator(progress) {
+  if ('Translator' in self) {
+    try {
+      const opts = { sourceLanguage: 'en', targetLanguage: 'ja' };
+      // 環境によっては応答が返らないことがあるので、時間切れなら翻訳サービスへ切り替える
+      const avail = await tmTimeout(Translator.availability(opts), 6000);
+      if (avail && avail !== 'unavailable') {
+        const tr = await tmTimeout(Translator.create(Object.assign({}, opts, {
+          monitor(m) { m.addEventListener('downloadprogress', e => progress('翻訳の準備中…（初回のみ）' + Math.round((e.loaded || 0) * 100) + '%')); }
+        })), avail === 'available' ? 15000 : 180000);
+        return { local: true, translate: (t) => tmTimeout(tr.translate(t), 15000) };
+      }
+    } catch (e) { /* 使えなければ下の翻訳サービスへ */ }
+  }
+  return { local: false, translate: tmTranslateRemote };
+}
+function tmTimeout(promise, ms) {
+  return Promise.race([promise, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+}
+async function tmTranslateRemote(text) {
+  const url = 'https://api.mymemory.translated.net/get?langpair=en%7Cja&q=' + encodeURIComponent(text);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('http');
+  const data = await res.json();
+  const out = data && data.responseData && data.responseData.translatedText;
+  if (!out || Number(data.responseStatus) !== 200 || /MYMEMORY WARNING|QUOTA|INVALID/i.test(out)) throw new Error('quota');
+  const box = document.createElement('textarea'); box.innerHTML = out;   // &#39; などを元に戻す
+  return box.value;
+}
+function tmCleanJa(ja) {
+  return String(ja || '').replace(/[（）()]/g, ' ').replace(/\s+/g, ' ').replace(/[。．.]\s*$/, '').trim();
+}
+async function tmAutoGloss() {
+  if (tmTranslating || tmLang !== 'en') return;
+  tmCommit();
+  const items = tmData.en;
+  const targets = [];
+  items.forEach((t, i) => { if (t.trim() && !splitGloss(t.trim()).ja) targets.push(i); });
+  if (!targets.length) { tmMsg('和訳のない英語トピックはありません。'); return; }
+
+  const btn = document.getElementById('tmAutoBtn');
+  const lock = (on) => {
+    tmTranslating = on; btn.disabled = on;
+    document.querySelectorAll('#topicModal .tm-tab, #topicModal .modal-actions .btn').forEach(b => b.disabled = on);
+  };
+  lock(true);
+  tmMsg('翻訳の準備中…');
+  try {
+    const tr = await tmGetTranslator(m => tmMsg(m));
+    if (!tr.local && !confirm('このブラウザでは端末内の翻訳が使えないため、お題の英文（' + targets.length +
+        '件）を無料の翻訳サービス MyMemory に送って翻訳します。生徒の名簿などは送りません。\n\nよろしいですか？')) {
+      tmMsg(''); return;
+    }
+    let done = 0, failed = 0;
+    for (const i of targets) {
+      tmMsg('翻訳中… ' + (done + failed + 1) + ' / ' + targets.length);
+      try {
+        const ja = tmCleanJa(await tr.translate(items[i].trim()));
+        if (ja && hasJa(ja)) { items[i] = items[i].trim() + '（' + ja + '）'; done++; }
+        else failed++;
+      } catch (e) {
+        failed++;
+        if (!tr.local && e.message === 'quota') { failed += targets.length - done - failed; break; }
+      }
+    }
+    tmRenderList();
+    const lis = document.querySelectorAll('#tmList li');
+    targets.forEach(i => { if (lis[i] && splitGloss(items[i]).ja) lis[i].classList.add('tm-new'); });
+    const first = targets.find(i => splitGloss(items[i]).ja);
+    if (first != null && lis[first]) lis[first].scrollIntoView({ block: 'nearest' });
+    if (done) tmMsg(done + '件に和訳を付けました' + (tr.local ? '（ブラウザ内で翻訳）' : '（MyMemory で翻訳）') +
+                    (failed ? '。' + failed + '件は翻訳できませんでした' : '') + '。おかしな訳は直してから「保存」してください。', !!failed);
+    else tmMsg('翻訳できませんでした。インターネット接続を確認するか、しばらくしてからお試しください。', true);
+  } finally {
+    lock(false);
+  }
+}
+
 function tmClear() {
   tmCommit();
   const n = tmClean(tmData[tmLang]).length;
