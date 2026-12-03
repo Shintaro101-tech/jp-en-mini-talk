@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mini Talk 🇯🇵🇬🇧 日本語＆英語ミニトーク</title>
-<meta name="description" content="日本語と英語のミニトークを、スロットで楽しく。トピックと発表者をランダムに決め、カウントダウンタイマー付き。高校の英語授業や朝の会に。名簿は端末内のみ保存で安心・無料。">
+<meta name="description" content="日本語と英語のミニトークを、スロットで楽しく。トピックと発表者をランダムに決め、カウントダウンタイマー付き。高校の英語授業や朝の会などに。名簿は端末内のみ保存で安心・無料。">
 <meta name="theme-color" content="#0E4A6B">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mini Talk 🇯🇵⇄🇬🇧 日本語＆英語ミニトーク">
-<meta property="og:description" content="トピックと発表者をスロットでランダムに。タイマー付きで、高校の英語授業や朝の会に。クラス名簿も登録でき、名簿は端末内のみ保存で安心・無料。">
+<meta property="og:description" content="トピックと発表者をスロットでランダムに。タイマー付きで、高校の英語授業や朝の会などに。クラス名簿も登録でき、名簿は端末内のみ保存で安心・無料。">
 <meta property="og:url" content="https://shintaro101-tech.github.io/jp-en-mini-talk/">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Mini Talk 🇯🇵⇄🇬🇧 日本語＆英語ミニトーク">
-<meta name="twitter:description" content="トピックと発表者をスロットでランダムに。タイマー付き・名簿登録可・無料。高校の英語授業や朝の会に。">
+<meta name="twitter:description" content="トピックと発表者をスロットでランダムに。タイマー付き・名簿登録可・無料。高校の英語授業や朝の会などに。">
 <style>
   /* ユニバーサルデザイン書体：日本語=BIZ UDPゴシック、英語=Lexend（読書効率向け） */
   @import url('https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Lexend:wght@400;500;700&display=swap');
@@ -143,14 +143,37 @@
 
   /* 片方の言語だけの時は、お題を大きく */
   body.lang-single .slot-window { min-height: 200px; }
-  body.lang-single .slot-text { font-size: clamp(1.3rem, 2vw, 2rem); }
+  body.lang-single .topic-card .slot-text:not(.placeholder) { font-size: clamp(1.3rem, 2vw, 2rem); }
 
   /* ===== セクション見出し ===== */
   .section-label {
     display: flex; align-items: center; gap: 12px; margin-bottom: -6px;
     font-size: 1rem; font-weight: 700; color: var(--ink);
   }
-  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--line-strong); }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--line-strong); order: 1; }
+  .section-toggle {
+    order: 2;
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface); color: var(--ink-2);
+    font-family: inherit; font-size: 0.85rem; font-weight: 700;
+    padding: 8px 18px; border-radius: 999px;
+    cursor: pointer; transition: all .15s;
+  }
+  .section-toggle:hover { border-color: var(--brand-shinkai); color: var(--brand-shinkai); }
+  .tg-icon {
+    width: 7px; height: 7px;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: translateY(2px) rotate(-135deg);   /* ︿ 隠す */
+    transition: transform .2s;
+  }
+  /* 隠した状態：見出しだけ残し、「表示する」を目立たせる */
+  .lang-section.collapsed > .card { display: none; }
+  .lang-section.collapsed .section-label { color: var(--muted); }
+  .lang-section.collapsed .section-toggle {
+    background: var(--brand-shinkai); border-color: var(--brand-shinkai); color: #fff;
+  }
+  .lang-section.collapsed .tg-icon { transform: translateY(-2px) rotate(45deg); }   /* ﹀ 表示する */
   .sec-tag {
     font-family: 'Lexend', sans-serif;
     font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em;
@@ -457,7 +480,9 @@
 <main class="page-main">
 <!-- ===== 日本語パート ===== -->
 <div id="jpSection" class="lang-section">
-<div class="section-label"><span class="sec-tag jp">JP</span>日本語ミニトーク</div>
+<div class="section-label"><span class="sec-tag jp">JP</span>日本語ミニトーク
+  <button type="button" class="section-toggle" id="jpToggle" onclick="toggleSection('jp')" aria-expanded="true" aria-controls="jpSection"><span class="tg-icon" aria-hidden="true"></span><span class="tg-label">隠す</span></button>
+</div>
 
 <div class="card topic-card jp-topic">
   <div class="topic-main">
@@ -500,7 +525,9 @@
 
 <!-- ===== 英語パート ===== -->
 <div id="enSection" class="lang-section">
-<div class="section-label"><span class="sec-tag en">EN</span>English Mini Talk</div>
+<div class="section-label"><span class="sec-tag en">EN</span>English Mini Talk
+  <button type="button" class="section-toggle" id="enToggle" onclick="toggleSection('en')" aria-expanded="true" aria-controls="enSection"><span class="tg-icon" aria-hidden="true"></span><span class="tg-label">隠す</span></button>
+</div>
 
 <div class="card topic-card en-topic">
   <div class="topic-main">
@@ -574,7 +601,7 @@
     <p style="font-size:0.88rem;color:var(--ink-2);line-height:1.7;margin-top:12px;text-align:left;">
       ・複数クラスを登録して、画面上の「CLASS」で切替。<br>
       ・英語トピックの和訳は、カード右上の「和訳」スイッチで表示／非表示。<br>
-      ・「日本語のみ／英語のみ」に表示を切替可。<br>
+      ・日本語・英語のパートは、見出しの右の「隠す」ボタンで隠せます（「表示する」で元に戻ります）。<br>
       ・設定は「設定」から<b>書き出し／読み込み</b>でき、別の端末へ移せます。
     </p>
     <div class="help-note">
@@ -626,15 +653,6 @@
         </p>
         <textarea id="rosterInput" placeholder="3	1	山田太郎	やまだ たろう&#10;3	2	佐藤花子	さとう はなこ&#10;4	1	鈴木一郎	すずき いちろう"></textarea>
         <p id="rosterCount" style="font-size:0.8rem; color:var(--brand-shinkai); font-weight:700; margin-top:6px;"></p>
-      </div>
-    </div>
-
-    <div class="field">
-      <label>表示する言語</label>
-      <div class="name-mode">
-        <label><input type="radio" name="langMode" value="both" id="langBoth"> 日本語＋英語</label>
-        <label><input type="radio" name="langMode" value="en" id="langEn"> 英語のみ</label>
-        <label><input type="radio" name="langMode" value="jp" id="langJp"> 日本語のみ</label>
       </div>
     </div>
 
@@ -804,7 +822,9 @@ function loadSettings() {
     enTopics: (s.customEn && Array.isArray(s.enTopics) && s.enTopics.length) ? s.enTopics : DEFAULT_EN_TOPICS.slice(),
     customJp: !!s.customJp,
     customEn: !!s.customEn,
-    langMode: ['both','en','jp'].includes(s.langMode) ? s.langMode : 'both',
+    // 日本語・英語パートを隠しているか（旧 langMode からも移行）
+    hideJp: typeof s.hideJp === 'boolean' ? s.hideJp : s.langMode === 'en',
+    hideEn: typeof s.hideEn === 'boolean' ? s.hideEn : s.langMode === 'jp',
     showEnJa: s.showEnJa !== false,   // 英語トピックの和訳を表示するか
     classes: classes,
     activeClass: activeClass
@@ -1084,9 +1104,6 @@ function openSettings() {
   loadClassFields(modalActive);
   document.getElementById('jpTopicsInput').value = settings.jpTopics.join('\n');
   document.getElementById('enTopicsInput').value = settings.enTopics.join('\n');
-  document.getElementById('langBoth').checked = settings.langMode === 'both';
-  document.getElementById('langEn').checked = settings.langMode === 'en';
-  document.getElementById('langJp').checked = settings.langMode === 'jp';
   document.getElementById('settingsModal').classList.add('open');
 }
 function closeSettings() {
@@ -1114,11 +1131,24 @@ function switchClass(v) {
   pickHistory.names = [];     // クラスが変わったら発表者の履歴をリセット
   resetNameSlots();
 }
-function applyLangMode() {
-  const m = settings.langMode;
-  document.getElementById('jpSection').style.display = (m === 'en') ? 'none' : '';
-  document.getElementById('enSection').style.display = (m === 'jp') ? 'none' : '';
-  document.body.classList.toggle('lang-single', m !== 'both');
+function applySections() {
+  const set = (k, hidden) => {
+    document.getElementById(k + 'Section').classList.toggle('collapsed', hidden);
+    const b = document.getElementById(k + 'Toggle');
+    b.setAttribute('aria-expanded', String(!hidden));
+    b.querySelector('.tg-label').textContent = hidden ? '表示する' : '隠す';
+    b.setAttribute('aria-label', (k === 'jp' ? '日本語ミニトークを' : '英語ミニトークを') + (hidden ? '表示する' : '隠す'));
+  };
+  set('jp', settings.hideJp);
+  set('en', settings.hideEn);
+  // 片方だけ表示している時は、お題を大きく
+  document.body.classList.toggle('lang-single', settings.hideJp !== settings.hideEn);
+}
+function toggleSection(k) {
+  if (k === 'jp') settings.hideJp = !settings.hideJp;
+  else settings.hideEn = !settings.hideEn;
+  persist();
+  applySections();
 }
 
 // ===== トピックを最新（デフォルト）に戻す =====
@@ -1287,12 +1317,11 @@ function saveSettings() {
   // デフォルトと違う場合のみ「編集済み」とみなして保存版を優先する
   settings.customJp = JSON.stringify(settings.jpTopics) !== JSON.stringify(DEFAULT_JP_TOPICS);
   settings.customEn = JSON.stringify(settings.enTopics) !== JSON.stringify(DEFAULT_EN_TOPICS);
-  settings.langMode = document.querySelector('input[name="langMode"]:checked').value;
   persist();
   // プールが変わったので履歴をリセット
   pickHistory.names = []; pickHistory.jpTopic = []; pickHistory.enTopic = [];
   renderMainClassSelect();
-  applyLangMode();
+  applySections();
   resetNameSlots();
   closeSettings();
 }
@@ -1306,7 +1335,7 @@ document.getElementById('helpModal').addEventListener('click', (e) => {
 
 // ===== 初期表示 =====
 renderMainClassSelect();
-applyLangMode();
+applySections();
 applyGloss();
 </script>
 </body>
