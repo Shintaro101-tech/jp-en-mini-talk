@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mini Talk 🇯🇵🇬🇧 日本語＆英語ミニトーク</title>
 <meta name="description" content="日本語と英語のミニトークを、スロットで楽しく。トピックと発表者をランダムに決め、カウントダウンタイマー付き。高校の英語授業や朝の会に。名簿は端末内のみ保存で安心・無料。">
-<meta name="theme-color" content="#009efd">
+<meta name="theme-color" content="#0E4A6B">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mini Talk 🇯🇵⇄🇬🇧 日本語＆英語ミニトーク">
 <meta property="og:description" content="トピックと発表者をスロットでランダムに。タイマー付きで、高校の英語授業や朝の会に。クラス名簿も登録でき、名簿は端末内のみ保存で安心・無料。">
@@ -18,167 +18,240 @@
   /* ユニバーサルデザイン書体：日本語=BIZ UDPゴシック、英語=Lexend（読書効率向け） */
   @import url('https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Lexend:wght@400;500;700&display=swap');
 
+  /* ブランド「海の帯」（../brand/brand-guide.md・brand.css と同じ値） */
+  :root {
+    --brand-shinkai:   #0E4A6B;  /* 深海：ブランドカラー */
+    --brand-mizu:      #5EC4D8;  /* 水色：シグネチャー */
+    --brand-akagawara: #B85A44;  /* 赤瓦：差し色 */
+    --brand-shirasuna: #F3F5F7;  /* 白砂：ページ背景 */
+    --brand-sumi:      #15202B;  /* 墨：文字 */
+    --brand-shinkai-light: #E6F0F5;
+    --brand-mizu-ink:  #0B3347;  /* 水色の上に置く文字 */
+
+    --bg: var(--brand-shirasuna);
+    --surface: #ffffff;
+    --ink: var(--brand-sumi);
+    --ink-2: #3A4855;
+    --muted: #5A6875;
+    --line: #E1E6EB;
+    --line-strong: #C9D3DC;
+    --soft: #F1F5F8;
+    --jp: var(--brand-akagawara);   /* 日本語＝赤瓦 */
+    --en: var(--brand-shinkai);     /* 英語＝深海 */
+    --warn: #B7791F;
+    --danger: #C0392B;
+    --shadow: 0 1px 2px rgba(21,32,43,.04), 0 12px 32px rgba(21,32,43,.07);
+  }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
     font-family: 'BIZ UDPGothic', 'Lexend', sans-serif;
     letter-spacing: 0.02em;
     min-height: 100vh;
-    background: linear-gradient(135deg, #2af598 0%, #009efd 50%, #6a11cb 100%);
+    background: var(--bg);
+    color: var(--ink);
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 28px 18px 60px;
+    padding-bottom: 56px;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
 
-  h1 {
+  button:focus-visible, select:focus-visible { outline: 2px solid var(--brand-mizu); outline-offset: 2px; }
+
+  /* ===== ヘッダー（海の帯） ===== */
+  .site-header { width: 100%; background: var(--brand-shinkai); color: #fff; }
+  .header-inner {
+    max-width: 1440px; margin: 0 auto;
+    padding: 22px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px 28px;
+  }
+  .brand-mark {
+    font-family: 'Lexend', sans-serif;
+    font-weight: 700; font-size: 1.9rem;
+    letter-spacing: -0.02em; line-height: 1;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .dots { display: inline-flex; gap: 5px; transform: translateY(2px); }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+  .dots .d-jp { background: var(--brand-akagawara); }
+  .dots .d-en { background: var(--brand-mizu); }
+  .brand-sub { margin-top: 8px; font-size: 0.85rem; color: rgba(255,255,255,0.75); }
+  .nw { display: inline-block; }
+
+  .header-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .class-bar { display: flex; align-items: center; gap: 10px; }
+  .class-bar-label {
+    font-family: 'Lexend', sans-serif;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em;
+    color: var(--brand-mizu);
+  }
+  .class-bar select, .modal select {
+    -webkit-appearance: none; appearance: none;
+    font-family: inherit; font-size: 0.95rem; font-weight: 700; color: var(--ink);
+    padding: 9px 38px 9px 14px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='%235A6875' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right 13px center / 11px;
+    cursor: pointer; max-width: 260px;
+  }
+  .class-bar select { border-color: transparent; min-width: 150px; }
+
+  .toolbar { display: flex; gap: 8px; }
+  .tool-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.35);
     color: #fff;
-    font-size: 2rem;
-    font-weight: 800;
-    text-shadow: 2px 2px 8px rgba(0,0,0,0.25);
-    margin-bottom: 8px;
-    text-align: center;
+    font-family: inherit; font-weight: 700; font-size: 0.85rem;
+    padding: 9px 18px; border-radius: 999px;
+    cursor: pointer; transition: all .2s;
   }
+  .tool-btn:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.6); }
 
-  .subtitle {
-    color: rgba(255,255,255,0.9);
-    font-size: 0.95rem;
-    margin-bottom: 28px;
-    text-align: center;
+  /* ===== メイン（PC：日本語・英語を上下2段、各段は「トピック｜発表者」） ===== */
+  .page-main {
+    width: 100%; max-width: 1440px;
+    padding: 28px 40px 0;
+    display: flex; flex-direction: column; gap: 28px;
   }
+  .lang-section {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+    gap: 20px; align-items: stretch;
+    min-width: 0;
+  }
+  .lang-section .section-label { grid-column: 1 / -1; }
 
+  .topic-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 28px; align-items: center;
+  }
+  .topic-main { position: relative; min-width: 0; }
+  .topic-card .timer-box {
+    margin-top: 0; padding: 0 0 0 26px;
+    border-top: none; border-left: 1px solid var(--line);
+    align-self: stretch;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .topic-card .timer-btn { padding: 6px 10px; font-size: 0.78rem; }
+  .topic-card .slot-window { padding-top: 36px; }
+  .topic-card .timer-main { padding: 7px 18px; }
+  .name-card { display: flex; flex-direction: column; }
+  .name-card .slot-window { flex: 1; }
+
+  /* 片方の言語だけの時は、お題を大きく */
+  body.lang-single .slot-window { min-height: 200px; }
+  body.lang-single .slot-text { font-size: clamp(1.3rem, 2vw, 2rem); }
+
+  /* ===== セクション見出し ===== */
   .section-label {
-    align-self: center;
-    width: 100%;
-    max-width: 620px;
-    color: #fff;
-    font-weight: 800;
-    font-size: 1.05rem;
-    letter-spacing: 0.5px;
-    margin: 6px 0 14px;
-    padding-left: 6px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+    display: flex; align-items: center; gap: 12px; margin-bottom: -6px;
+    font-size: 1rem; font-weight: 700; color: var(--ink);
   }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--line-strong); }
+  .sec-tag {
+    font-family: 'Lexend', sans-serif;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em;
+    padding: 4px 8px; border-radius: 6px; color: #fff;
+  }
+  .sec-tag.jp { background: var(--jp); }
+  .sec-tag.en { background: var(--en); }
 
+  /* ===== カード ===== */
   .card {
-    background: rgba(255,255,255,0.96);
-    border-radius: 22px;
-    padding: 30px 26px;
-    margin-bottom: 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px 28px 26px;
     width: 100%;
-    max-width: 620px;
-    box-shadow: 0 18px 50px rgba(0,0,0,0.18);
+    box-shadow: var(--shadow);
     text-align: center;
     position: relative;
-    overflow: hidden;
   }
-
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 5px;
+  .eyebrow {
+    font-family: 'Lexend', sans-serif;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
   }
+  #jpSection .eyebrow { color: var(--jp); }
+  #enSection .eyebrow { color: var(--en); }
 
-  .card.jp-topic::before   { background: linear-gradient(90deg, #f093fb, #f5576c, #fda085); }
-  .card.jp-name::before    { background: linear-gradient(90deg, #4facfe, #00f2fe, #43e97b); }
-  .card.en-topic::before   { background: linear-gradient(90deg, #f7971e, #ffd200, #21d4fd); }
-  .card.en-name::before    { background: linear-gradient(90deg, #5ee7df, #66a6ff, #b490ca); }
+  .card-title { font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 16px; }
+  .card-title .en { display: block; font-size: 0.82rem; color: var(--muted); font-weight: 400; margin-top: 5px; }
 
-  .card-icon { font-size: 2.3rem; margin-bottom: 8px; }
-
-  .card-title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #555;
-    margin-bottom: 18px;
-  }
-  .card-title .en { display:block; font-size:0.85rem; color:#8a8aa5; font-weight:700; margin-top:2px; }
-
+  /* ===== スロット ===== */
   .slot-window {
-    background: linear-gradient(180deg, #f8f9ff, #eef1ff);
-    border: 3px solid #e0e4f5;
-    border-radius: 16px;
-    padding: 24px 18px;
-    margin-bottom: 22px;
-    min-height: 92px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
+    background: var(--soft);
+    border: 1px solid transparent;
+    border-radius: 14px;
+    padding: 24px 22px;
+    margin-bottom: 16px;
+    min-height: 118px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    transition: border-color .2s, background .2s;
   }
-  .slot-window.spinning { border-color: #a78bfa; }
+  .slot-window.spinning { background: var(--surface); }
+  #jpSection .slot-window.spinning { border-color: var(--jp); }
+  #enSection .slot-window.spinning { border-color: var(--en); }
 
-  .slot-text {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: #4a4a6a;
-    line-height: 1.5;
-    transition: opacity 0.1s;
-  }
-  .slot-text.en-text { font-family: 'Lexend', 'BIZ UDPGothic', sans-serif; }
-  .slot-text.placeholder { color: #b0b0c8; font-weight: 400; font-size: 1.05rem; }
-  .slot-text.decided {
-    color: #6c2bd9;
-    animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
-  }
-  .name-slot .slot-text.decided { font-size: 2.4rem; color: #0891b2; }
+  .slot-text { font-size: clamp(1.15rem, 1.55vw, 1.6rem); font-weight: 700; color: var(--ink); line-height: 1.6; }
+  .slot-text.en-text { font-family: 'Lexend', 'BIZ UDPGothic', sans-serif; font-weight: 500; }
+  .slot-text.placeholder { color: #93A1AD; font-weight: 400; font-size: 1rem; }
+  .slot-text.decided { animation: fadeUp 0.45s cubic-bezier(.2,.8,.2,1); }
+  .name-slot .slot-text.decided { font-size: clamp(1.8rem, 2.2vw, 2.6rem); letter-spacing: 0.04em; }
   .name-slot .slot-text.decided .furi {
     display: block;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #0891b2;
-    opacity: 0.75;
-    margin-bottom: 2px;
-    letter-spacing: 1px;
+    font-size: 1rem; font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.14em;
+    margin-bottom: 4px;
   }
   .name-slot .slot-text.decided .main { display: block; }
 
-  @keyframes popIn {
-    0% { transform: scale(0.5); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px) scale(.98); }
+    to   { opacity: 1; transform: none; }
   }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 15px 34px;
-    border: none;
-    border-radius: 50px;
-    font-family: 'BIZ UDPGothic', 'Lexend', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #fff;
-    cursor: pointer;
-    transition: all 0.25s ease;
-  }
-  .btn:active { transform: scale(0.95); }
-  .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-
-  .btn-jp-topic { background: linear-gradient(135deg, #f093fb, #f5576c); box-shadow: 0 8px 22px rgba(245,87,108,0.4); }
-  .btn-en-topic { background: linear-gradient(135deg, #f7971e, #ffd200); color:#7a4a00; box-shadow: 0 8px 22px rgba(247,151,30,0.4); }
-  .btn-name     { background: linear-gradient(135deg, #4facfe, #00f2fe); box-shadow: 0 8px 22px rgba(79,172,254,0.4); }
-  .btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.05); }
 
   .number-badge {
     display: inline-block;
-    background: #a78bfa;
-    color: #fff;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 20px;
-    margin-bottom: 12px;
+    font-family: 'Lexend', sans-serif;
+    font-size: 0.74rem; font-weight: 500; letter-spacing: 0.1em;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    padding: 3px 11px; border-radius: 999px;
+    margin-bottom: 14px;
   }
-  .en-topic .number-badge { background: #f59e0b; }
-  .name-slot .number-badge { background: #06b6d4; }
+  .slot-window .number-badge {
+    position: absolute; top: 10px; left: 12px;
+    margin: 0; background: var(--surface);
+  }
 
+  /* ===== ボタン ===== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-width: 230px;
+    padding: 15px 32px;
+    border: none; border-radius: 999px;
+    font-family: 'BIZ UDPGothic', 'Lexend', sans-serif;
+    font-size: 1rem; font-weight: 700; letter-spacing: 0.06em;
+    color: #fff;
+    cursor: pointer;
+    transition: transform .15s ease, filter .2s ease, box-shadow .2s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.1); }
+  .btn-jp-topic { background: var(--jp); box-shadow: 0 6px 18px rgba(184,90,68,.24); }
+  .btn-en-topic { background: var(--en); box-shadow: 0 6px 18px rgba(14,74,107,.26); }
+  .btn-name     { background: var(--brand-mizu); color: var(--brand-mizu-ink); box-shadow: 0 6px 18px rgba(94,196,216,.35); }
+  .btn-name:hover:not(:disabled) { filter: brightness(1.05); }
+
+  /* ===== 紙吹雪 ===== */
   .confetti-container {
     position: fixed; top: 0; left: 0;
     width: 100%; height: 100%;
@@ -195,201 +268,207 @@
     100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
   }
 
-  .toolbar {
-    width: 100%;
-    max-width: 620px;
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-bottom: 8px;
+  /* ===== カウントダウンタイマー ===== */
+  .timer-box { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .timer-time {
+    font-family: 'Lexend', 'BIZ UDPGothic', sans-serif;
+    font-size: clamp(2.6rem, 3.4vw, 3.4rem); font-weight: 500;
+    color: var(--ink);
+    line-height: 1; letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    transition: color .2s;
   }
-  .tool-btn {
-    background: rgba(255,255,255,0.25);
-    border: 1px solid rgba(255,255,255,0.4);
-    color: #fff;
-    font-family: inherit;
-    font-weight: 700;
-    font-size: 0.85rem;
+  .timer-time.running { color: var(--brand-shinkai); }
+  .timer-time.warning { color: var(--warn); }
+  .timer-time.finished { color: var(--danger); animation: timerFlash 0.6s ease-in-out infinite; }
+  @keyframes timerFlash { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+  .timer-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; }
+  .timer-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    border-radius: 999px;
     padding: 7px 14px;
-    border-radius: 20px;
-    cursor: pointer;
-    transition: background 0.2s;
+    font-family: inherit; font-size: 0.8rem; font-weight: 700;
+    cursor: pointer; transition: all .15s;
   }
-  .tool-btn:hover { background: rgba(255,255,255,0.4); }
+  .timer-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+  .timer-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .timer-main {
+    border: none; border-radius: 999px;
+    padding: 8px 22px;
+    font-family: inherit; font-size: 0.85rem; font-weight: 700;
+    cursor: pointer; color: #fff;
+    background: var(--brand-shinkai);
+    transition: filter .2s;
+  }
+  .timer-main:hover { filter: brightness(1.15); }
+  .timer-main.pause { background: var(--warn); }
+  .timer-reset { background: var(--soft); }
 
-  footer { color: rgba(255,255,255,0.65); font-size: 0.8rem; margin-top: 14px; text-align:center; }
-
-  /* ===== 設定モーダル ===== */
+  /* ===== モーダル ===== */
   .modal-overlay {
     position: fixed; inset: 0;
-    background: rgba(0,0,0,0.5);
+    background: rgba(14,40,58,0.45);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
     display: none;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 40px 16px;
+    align-items: flex-start; justify-content: center;
+    padding: 48px 16px;
     z-index: 2000;
     overflow-y: auto;
   }
   .modal-overlay.open { display: flex; }
   .modal {
-    background: #fff;
+    background: var(--surface);
     border-radius: 20px;
-    width: 100%;
-    max-width: 560px;
-    padding: 26px 24px 30px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    width: 100%; max-width: 620px;
+    padding: 32px 32px 30px;
+    box-shadow: 0 24px 60px rgba(14,40,58,0.25);
+    border-top: 6px solid var(--brand-shinkai);
   }
-  .modal h2 { font-size: 1.3rem; color: #333; margin-bottom: 4px; }
-  .modal p.hint { font-size: 0.85rem; color: #888; margin-bottom: 18px; }
-  .modal .field { margin-bottom: 22px; }
-  .modal label { display:block; font-weight:700; color:#444; margin-bottom:8px; font-size:0.95rem; }
+  .modal h2 { font-size: 1.3rem; color: var(--ink); margin-bottom: 6px; }
+  .modal p.hint { font-size: 0.85rem; color: var(--muted); margin-bottom: 24px; line-height: 1.6; }
+  .modal .field { margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .modal label { display: block; font-weight: 700; color: var(--ink); margin-bottom: 10px; font-size: 0.92rem; }
   .modal textarea {
-    width: 100%;
-    min-height: 130px;
-    border: 2px solid #e0e4f5;
-    border-radius: 12px;
-    padding: 12px;
-    font-family: inherit;
-    font-size: 0.9rem;
-    line-height: 1.6;
+    width: 100%; min-height: 130px;
+    border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 14px;
+    background: var(--soft); color: var(--ink);
+    font-family: inherit; font-size: 0.9rem; line-height: 1.7;
     resize: vertical;
   }
   .modal input[type=number] {
     width: 100px;
-    border: 2px solid #e0e4f5;
-    border-radius: 10px;
+    border: 1px solid var(--line); border-radius: 10px;
     padding: 8px 12px;
-    font-family: inherit;
-    font-size: 1rem;
+    background: var(--soft); color: var(--ink);
+    font-family: inherit; font-size: 1rem;
   }
-  .modal .name-mode { display:flex; gap:16px; margin-bottom:10px; font-size:0.9rem; }
-  .modal .name-mode label { display:flex; align-items:center; gap:6px; font-weight:700; cursor:pointer; }
-  .modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:6px; }
-  .modal-actions .btn { padding: 11px 26px; font-size: 0.95rem; }
-  .btn-save { background: linear-gradient(135deg, #43e97b, #38f9d7); color:#0a5; }
-  .btn-cancel { background: #e5e7eb; color: #555; box-shadow:none; }
+  .modal textarea:focus, .modal input[type=number]:focus { outline: none; border-color: var(--brand-shinkai); background: var(--surface); }
+  .modal input[type=radio], .modal input[type=checkbox] { accent-color: var(--brand-shinkai); }
+  .modal .name-mode { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 12px; font-size: 0.9rem; }
+  .modal .name-mode label { display: flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer; margin: 0; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+  .modal-actions .btn { min-width: 0; padding: 11px 26px; font-size: 0.92rem; box-shadow: none; }
+  .btn-save { background: var(--brand-shinkai); color: #fff; }
+  .btn-cancel { background: transparent; color: var(--ink-2); border: 1px solid var(--line); }
 
-  /* ===== カウントダウンタイマー ===== */
-  .timer-box {
-    margin-top: 22px;
-    padding: 16px 14px 14px;
-    border-top: 2px dashed #e0e4f5;
-  }
-  .timer-time {
-    font-family: 'Lexend', 'BIZ UDPGothic', sans-serif;
-    font-size: 2.6rem;
-    font-weight: 800;
-    color: #4a4a6a;
-    line-height: 1;
-    letter-spacing: 1px;
-    transition: color 0.2s;
-  }
-  .timer-time.running { color: #16a34a; }
-  .timer-time.warning { color: #f59e0b; }
-  .timer-time.finished { color: #ef4444; animation: timerFlash 0.6s ease-in-out infinite; }
-  @keyframes timerFlash { 0%,100% { opacity:1; } 50% { opacity:0.25; } }
-
-  .timer-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
-  .timer-btn {
-    border: none;
-    border-radius: 20px;
-    padding: 7px 13px;
-    font-family: inherit;
-    font-size: 0.82rem;
-    font-weight: 700;
-    cursor: pointer;
-    background: #eef1ff;
-    color: #5b5b7a;
-    transition: all 0.2s;
-  }
-  .timer-btn:hover { background: #dde3ff; }
-  .timer-btn.active { background: #a78bfa; color: #fff; }
-  .timer-main {
-    border: none;
-    border-radius: 20px;
-    padding: 7px 18px;
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 700;
-    cursor: pointer;
-    color: #fff;
-    background: linear-gradient(135deg, #43e97b, #38f9d7);
-  }
-  .timer-main.pause { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
-  .timer-reset { background: #e5e7eb; color: #555; }
-
-  /* ===== クラス選択バー・公開整備 ===== */
-  .class-bar {
-    width: 100%; max-width: 620px;
-    display: flex; align-items: center; gap: 8px;
-    color: #fff; font-weight: 700; font-size: 0.95rem;
-    margin: 0 0 16px; padding: 10px 14px;
-    background: rgba(255,255,255,0.18);
-    border: 1px solid rgba(255,255,255,0.35);
-    border-radius: 16px;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.15);
-  }
-  .class-bar select, .modal select {
-    font-family: inherit; font-size: 0.95rem; font-weight: 700;
-    padding: 6px 10px; border-radius: 10px; border: 1px solid #cdd3ee;
-    background: #fff; color: #4a4a6a; cursor: pointer; max-width: 72%;
-  }
   .class-edit-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .reset-link {
-    border: none; background: #eef1ff; color: #6c5fd0;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
     font-family: inherit; font-weight: 700; font-size: 0.72rem;
-    padding: 3px 8px; border-radius: 12px; cursor: pointer; margin-left: 6px;
+    padding: 3px 10px; border-radius: 999px; cursor: pointer; margin-left: 8px;
   }
-  .reset-link:hover { background: #dde3ff; }
-  footer { line-height: 1.7; }
-  footer a { color: rgba(255,255,255,0.95); font-weight: 700; }
-  .footer-main { font-weight: 800; color: rgba(255,255,255,0.8); }
-  .footer-sub { font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-top: 3px; }
+  .reset-link:hover { border-color: var(--line-strong); color: var(--ink); }
   .help-steps { text-align: left; padding-left: 20px; }
-  .help-steps li { margin: 8px 0; line-height: 1.6; color: #444; }
+  .help-steps li { margin: 10px 0; line-height: 1.7; color: var(--ink-2); }
   .help-note {
-    background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px;
-    padding: 12px 14px; font-size: 0.86rem; color: #166534; line-height: 1.6;
-    margin-top: 14px; text-align: left;
+    background: var(--brand-shinkai-light); border-radius: 12px;
+    padding: 14px 16px; font-size: 0.86rem; color: var(--brand-shinkai); line-height: 1.7;
+    margin-top: 16px; text-align: left;
   }
 
-  @media (max-width: 480px) {
-    h1 { font-size: 1.45rem; }
-    .card { padding: 24px 16px; }
-    .slot-text { font-size: 1.1rem; }
-    .name-slot .slot-text.decided { font-size: 1.9rem; }
-    .btn { padding: 13px 26px; font-size: 0.98rem; }
+  /* ===== 和訳トグル ===== */
+  .gloss-toggle {
+    position: absolute; top: 0; right: 0;
+    display: inline-flex; align-items: center; gap: 8px;
+    cursor: pointer; user-select: none;
+    font-size: 0.78rem; font-weight: 700; color: var(--ink-2);
+  }
+  .gloss-toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .gloss-toggle .switch {
+    width: 34px; height: 20px; border-radius: 999px;
+    background: #CBD4DC; position: relative; transition: background .2s;
+  }
+  .gloss-toggle .switch::after {
+    content: ''; position: absolute; top: 2px; left: 2px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2);
+    transition: transform .2s;
+  }
+  .gloss-toggle input:checked + .switch { background: var(--brand-shinkai); }
+  .gloss-toggle input:checked + .switch::after { transform: translateX(14px); }
+  .gloss-toggle input:focus-visible + .switch { outline: 2px solid var(--brand-mizu); outline-offset: 2px; }
+  .ja-gloss {
+    display: block;
+    font-family: 'BIZ UDPGothic', sans-serif;
+    font-size: 0.9rem; font-weight: 400; letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .hide-gloss .ja-gloss { display: none; }
+
+  /* ===== フッター ===== */
+  footer { color: var(--muted); font-size: 0.8rem; margin-top: 40px; padding: 0 20px; text-align: center; line-height: 1.8; }
+  footer a { color: var(--brand-shinkai); font-weight: 700; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  .footer-main { font-weight: 700; color: var(--ink-2); }
+  .footer-sub { font-size: 0.76rem; margin-top: 2px; }
+
+  /* ===== タブレット：トピックと発表者を縦に ===== */
+  @media (max-width: 1100px) {
+    .header-inner { padding: 20px 28px; }
+    .page-main { max-width: 820px; padding: 26px 24px 0; }
+    .lang-section { grid-template-columns: minmax(0, 1fr); }
+    .topic-card { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .topic-card .timer-box {
+      border-left: none; border-top: 1px solid var(--line);
+      padding: 22px 0 0; margin-top: 24px;
+    }
+    .topic-card .timer-btn { padding: 7px 14px; font-size: 0.8rem; }
+  }
+
+  /* ===== スマホ ===== */
+  @media (max-width: 600px) {
+    .header-inner { padding: 18px 16px; gap: 14px; }
+    .brand-mark { font-size: 1.6rem; }
+    .header-actions { width: 100%; justify-content: space-between; }
+    .class-bar select { min-width: 0; max-width: 170px; }
+    .page-main { padding: 22px 14px 0; gap: 26px; }
+    .card { padding: 22px 18px 24px; }
+    .slot-window { min-height: 104px; padding: 22px 16px; }
+    .btn { min-width: 0; width: 100%; padding: 14px 20px; }
+    .eyebrow { margin-right: 60px; margin-left: 60px; }
   }
 </style>
 </head>
 <body>
 
-<h1>🎙️ Mini Talk 🇯🇵 ⇄ 🇬🇧</h1>
-<p class="subtitle">日本語と英語でミニトーク！ボタンを押してテーマと発表者を決めよう</p>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <h1 class="brand-mark">Mini Talk<span class="dots" aria-hidden="true"><i class="d-jp"></i><i class="d-en"></i></span></h1>
+      <p class="brand-sub"><span class="nw">日本語と英語のミニトーク</span> <span class="nw">― テーマと発表者をランダムに</span></p>
+    </div>
+    <div class="header-actions">
+      <div class="class-bar" id="classBar">
+        <span class="class-bar-label">CLASS</span>
+        <select id="mainClassSelect" onchange="switchClass(this.value)" aria-label="クラスを選ぶ"></select>
+      </div>
+      <div class="toolbar">
+        <button class="tool-btn" onclick="openHelp()">使い方</button>
+        <button class="tool-btn" onclick="openSettings()">設定</button>
+      </div>
+    </div>
+  </div>
+</header>
 
-<div class="toolbar">
-  <button class="tool-btn" onclick="openHelp()">ℹ️ 使い方</button>
-  <button class="tool-btn" onclick="openSettings()">⚙️ 設定</button>
-</div>
-
-<div class="class-bar" id="classBar">
-  <span class="class-bar-label">👥 クラス：</span>
-  <select id="mainClassSelect" onchange="switchClass(this.value)"></select>
-</div>
-
+<main class="page-main">
 <!-- ===== 日本語パート ===== -->
-<div id="jpSection">
-<div class="section-label">🇯🇵 日本語ミニトーク</div>
+<div id="jpSection" class="lang-section">
+<div class="section-label"><span class="sec-tag jp">JP</span>日本語ミニトーク</div>
 
-<div class="card jp-topic">
-  <div class="card-icon">🎰</div>
+<div class="card topic-card jp-topic">
+  <div class="topic-main">
+  <div class="eyebrow">Topic</div>
   <div class="card-title">今日の日本語トピック</div>
   <div class="slot-window" id="jpTopicSlot">
+    <div class="number-badge" id="jpTopicBadge" style="display:none">No. --</div>
     <div class="slot-text placeholder" id="jpTopicText">ボタンを押してね！</div>
   </div>
-  <div class="number-badge" id="jpTopicBadge" style="display:none">No. --</div>
-  <br>
-  <button class="btn btn-jp-topic" id="jpTopicBtn" onclick="spin('jpTopic')">🎲 トピックを決める！</button>
+  <button class="btn btn-jp-topic" id="jpTopicBtn" onclick="spin('jpTopic')">トピックを決める</button>
+  </div>
 
   <div class="timer-box">
     <div class="timer-time" id="jpTimerTime">01:00</div>
@@ -403,37 +482,42 @@
     <div class="timer-row">
       <button class="timer-btn" onclick="timerAdjust('jp',-10)">−10秒</button>
       <button class="timer-btn" onclick="timerAdjust('jp',10)">＋10秒</button>
-      <button class="timer-main" id="jpTimerBtn" onclick="timerToggle('jp')">▶ スタート</button>
-      <button class="timer-btn timer-reset" onclick="timerReset('jp')">⟲ リセット</button>
+      <button class="timer-main" id="jpTimerBtn" onclick="timerToggle('jp')">スタート</button>
+      <button class="timer-btn timer-reset" onclick="timerReset('jp')">リセット</button>
     </div>
   </div>
 </div>
 
-<div class="card jp-name">
-  <div class="card-icon">💬</div>
-  <div class="card-title">今日はあなたの意見が聞きたい❤️</div>
+<div class="card name-card jp-name">
+  <div class="eyebrow">Speaker</div>
+  <div class="card-title">今日はあなたの意見が聞きたい</div>
   <div class="slot-window name-slot" id="jpNameSlot">
     <div class="slot-text placeholder" id="jpNameText">ボタンを押してね！</div>
   </div>
-  <button class="btn btn-name" id="jpNameBtn" onclick="spin('jpName')">🙋 発表者を決める！</button>
+  <button class="btn btn-name" id="jpNameBtn" onclick="spin('jpName')">発表者を決める</button>
 </div>
 </div><!-- /jpSection -->
 
 <!-- ===== 英語パート ===== -->
-<div id="enSection">
-<div class="section-label">🇬🇧 English Mini Talk</div>
+<div id="enSection" class="lang-section">
+<div class="section-label"><span class="sec-tag en">EN</span>English Mini Talk</div>
 
-<div class="card en-topic">
-  <div class="card-icon">🎰</div>
+<div class="card topic-card en-topic">
+  <div class="topic-main">
+  <label class="gloss-toggle" title="和訳の表示／非表示">
+    <input type="checkbox" id="glossToggle" checked onchange="toggleGloss(this.checked)">
+    <span class="switch"></span>和訳
+  </label>
+  <div class="eyebrow">Topic</div>
   <div class="card-title">Today's English Topic
     <span class="en">今日の英語トピック</span>
   </div>
   <div class="slot-window" id="enTopicSlot">
+    <div class="number-badge" id="enTopicBadge" style="display:none">No. --</div>
     <div class="slot-text placeholder" id="enTopicText">Press the button!</div>
   </div>
-  <div class="number-badge" id="enTopicBadge" style="display:none">No. --</div>
-  <br>
-  <button class="btn btn-en-topic" id="enTopicBtn" onclick="spin('enTopic')">🎲 Pick a topic!</button>
+  <button class="btn btn-en-topic" id="enTopicBtn" onclick="spin('enTopic')">Pick a topic</button>
+  </div>
 
   <div class="timer-box">
     <div class="timer-time" id="enTimerTime">01:00</div>
@@ -447,26 +531,27 @@
     <div class="timer-row">
       <button class="timer-btn" onclick="timerAdjust('en',-10)">−10s</button>
       <button class="timer-btn" onclick="timerAdjust('en',10)">＋10s</button>
-      <button class="timer-main" id="enTimerBtn" onclick="timerToggle('en')">▶ Start</button>
-      <button class="timer-btn timer-reset" onclick="timerReset('en')">⟲ Reset</button>
+      <button class="timer-main" id="enTimerBtn" onclick="timerToggle('en')">Start</button>
+      <button class="timer-btn timer-reset" onclick="timerReset('en')">Reset</button>
     </div>
   </div>
 </div>
 
-<div class="card en-name">
-  <div class="card-icon">💬</div>
-  <div class="card-title">We want to hear from YOU today❤️
+<div class="card name-card en-name">
+  <div class="eyebrow">Speaker</div>
+  <div class="card-title">We want to hear from YOU today
     <span class="en">今日はあなたの意見が聞きたい</span>
   </div>
   <div class="slot-window name-slot" id="enNameSlot">
     <div class="slot-text placeholder" id="enNameText">Press the button!</div>
   </div>
-  <button class="btn btn-name" id="enNameBtn" onclick="spin('enName')">🙋 Pick a speaker!</button>
+  <button class="btn btn-name" id="enNameBtn" onclick="spin('enName')">Pick a speaker</button>
 </div>
 </div><!-- /enSection -->
+</main>
 
 <footer>
-  <div class="footer-main">🎙️ JP &amp; EN Mini Talk — 日本語＆英語ミニトーク</div>
+  <div class="footer-main">Mini Talk — 日本語＆英語ミニトーク</div>
   <div class="footer-sub">
     高校の英語授業・朝の会に／無料で使えます
     <a href="https://github.com/Shintaro101-tech/jp-en-mini-talk" target="_blank" rel="noopener">GitHub</a>
@@ -481,20 +566,21 @@
 <!-- ===== 使い方モーダル ===== -->
 <div class="modal-overlay" id="helpModal">
   <div class="modal">
-    <h2>ℹ️ 使い方</h2>
+    <h2>使い方</h2>
     <p class="hint">はじめての方へ。3ステップで使えます。</p>
     <ol class="help-steps">
-      <li><b>⚙️設定</b>で自分のクラスを登録（出席番号だけでもOK／名簿を貼り付けると氏名・ふりがな表示）。トピックはそのまま使えます。</li>
-      <li><b>🎲 トピックを決める</b>でお題をスロットで決定、<b>🙋 発表者を決める</b>で話す人をランダムに選出。</li>
+      <li><b>設定</b>で自分のクラスを登録（出席番号だけでもOK／名簿を貼り付けると氏名・ふりがな表示）。トピックはそのまま使えます。</li>
+      <li><b>トピックを決める</b>でお題をスロットで決定、<b>発表者を決める</b>で話す人をランダムに選出。</li>
       <li><b>タイマー</b>（1秒〜10分）で話す時間を計れます。一度出たお題・人は、しばらく出ません。</li>
     </ol>
-    <p style="font-size:0.88rem;color:#555;line-height:1.7;margin-top:12px;text-align:left;">
-      ・複数クラスを登録して、画面上の「👥 クラス」で切替。<br>
+    <p style="font-size:0.88rem;color:var(--ink-2);line-height:1.7;margin-top:12px;text-align:left;">
+      ・複数クラスを登録して、画面上の「CLASS」で切替。<br>
+      ・英語トピックの和訳は、カード右上の「和訳」スイッチで表示／非表示。<br>
       ・「日本語のみ／英語のみ」に表示を切替可。<br>
-      ・設定は⚙️から<b>書き出し／読み込み</b>でき、別の端末へ移せます。
+      ・設定は「設定」から<b>書き出し／読み込み</b>でき、別の端末へ移せます。
     </p>
     <div class="help-note">
-      🔒 入力した名簿・設定は<b>この端末のブラウザ内だけ</b>に保存され、外部サーバーには送信されません。共用PCでは、授業後に⚙️設定から消すか、ご自身の端末でお使いください。
+      入力した名簿・設定は<b>この端末のブラウザ内だけ</b>に保存され、外部サーバーには送信されません。共用PCでは、授業後に「設定」から消すか、ご自身の端末でお使いください。
     </div>
     <div class="modal-actions">
       <button class="btn btn-save" onclick="closeHelp()">とじる</button>
@@ -505,22 +591,22 @@
 <!-- ===== 設定モーダル ===== -->
 <div class="modal-overlay" id="settingsModal">
   <div class="modal">
-    <h2>⚙️ 設定</h2>
+    <h2>設定</h2>
     <p class="hint">変更内容はこのブラウザに保存されます。複数クラスの登録や、設定の書き出し／読み込みもできます。</p>
 
     <div class="field">
-      <label>👥 クラス（発表者セット）</label>
+      <label>クラス（発表者セット）</label>
       <div class="class-edit-row">
         <select id="classSelect" onchange="onClassSelectChange()"></select>
         <button type="button" class="timer-btn" onclick="addClass()">＋追加</button>
         <button type="button" class="timer-btn" onclick="renameClass()">名前変更</button>
         <button type="button" class="timer-btn timer-reset" onclick="deleteClass()">削除</button>
       </div>
-      <p style="font-size:0.8rem;color:#888;margin-top:6px;">複数クラスを登録でき、メイン画面でワンタップ切替。下の設定は「選択中のクラス」に保存されます。</p>
+      <p style="font-size:0.8rem;color:var(--muted);margin-top:6px;">複数クラスを登録でき、メイン画面でワンタップ切替。下の設定は「選択中のクラス」に保存されます。</p>
     </div>
 
     <div class="field">
-      <label>🙋 発表者の決め方（選択中のクラス）</label>
+      <label>発表者の決め方（選択中のクラス）</label>
       <div class="name-mode">
         <label><input type="radio" name="nameMode" value="number" id="modeNumber"> 出席番号</label>
         <label><input type="radio" name="nameMode" value="list" id="modeList"> 名前リスト</label>
@@ -530,23 +616,23 @@
         出席番号 1 〜 <input type="number" id="classSize" min="1" max="100" value="40"> 番
       </div>
       <div id="listField" style="display:none">
-        <label style="font-weight:400; font-size:0.85rem; color:#888; margin-bottom:6px;">
+        <label style="font-weight:400; font-size:0.85rem; color:var(--muted); margin-bottom:6px;">
           <input type="checkbox" id="numberNames" checked> 各行の先頭に出席番号を自動で付ける（1行目＝1番）
         </label>
         <textarea id="namesInput" placeholder="出席番号順に1行に1人ずつ&#10;例：&#10;田中&#10;佐藤&#10;山田"></textarea>
       </div>
       <div id="rosterField" style="display:none">
-        <p style="font-size:0.82rem; color:#888; line-height:1.6; margin-bottom:8px;">
+        <p style="font-size:0.82rem; color:var(--muted); line-height:1.6; margin-bottom:8px;">
           Excelの <b>クラス / 出席番号 / 氏名 / ふりがな</b> の列をまとめてコピーし、下に貼り付けてください。<br>
           （タブ・カンマ区切りに対応。先頭の見出し行は自動で除外されます）
         </p>
         <textarea id="rosterInput" placeholder="3	1	山田太郎	やまだ たろう&#10;3	2	佐藤花子	さとう はなこ&#10;4	1	鈴木一郎	すずき いちろう"></textarea>
-        <p id="rosterCount" style="font-size:0.8rem; color:#0891b2; font-weight:700; margin-top:6px;"></p>
+        <p id="rosterCount" style="font-size:0.8rem; color:var(--brand-shinkai); font-weight:700; margin-top:6px;"></p>
       </div>
     </div>
 
     <div class="field">
-      <label>🌐 表示する言語</label>
+      <label>表示する言語</label>
       <div class="name-mode">
         <label><input type="radio" name="langMode" value="both" id="langBoth"> 日本語＋英語</label>
         <label><input type="radio" name="langMode" value="en" id="langEn"> 英語のみ</label>
@@ -555,28 +641,28 @@
     </div>
 
     <div class="field">
-      <label>🇯🇵 日本語トピック <button type="button" class="reset-link" onclick="resetTopics('jp')">⟲ 最新に戻す</button></label>
+      <label>日本語トピック <button type="button" class="reset-link" onclick="resetTopics('jp')">最新に戻す</button></label>
       <textarea id="jpTopicsInput"></textarea>
     </div>
 
     <div class="field">
-      <label>🇬🇧 英語トピック <button type="button" class="reset-link" onclick="resetTopics('en')">⟲ 最新に戻す</button></label>
+      <label>英語トピック <button type="button" class="reset-link" onclick="resetTopics('en')">最新に戻す</button></label>
       <textarea id="enTopicsInput"></textarea>
     </div>
 
     <div class="field">
-      <label>💾 設定のバックアップ・引き継ぎ</label>
+      <label>設定のバックアップ・引き継ぎ</label>
       <div class="class-edit-row">
-        <button type="button" class="timer-btn" onclick="exportSettings()">⬇️ 書き出し</button>
-        <button type="button" class="timer-btn" onclick="document.getElementById('importFile').click()">⬆️ 読み込み</button>
+        <button type="button" class="timer-btn" onclick="exportSettings()">書き出し</button>
+        <button type="button" class="timer-btn" onclick="document.getElementById('importFile').click()">読み込み</button>
         <input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importSettings(event)">
       </div>
-      <p style="font-size:0.8rem;color:#888;margin-top:6px;">設定（クラス名簿・トピックなど）をファイルに保存して、別の端末へ移したり同僚に渡せます。※書き出しは保存済みの内容です。</p>
+      <p style="font-size:0.8rem;color:var(--muted);margin-top:6px;">設定（クラス名簿・トピックなど）をファイルに保存して、別の端末へ移したり同僚に渡せます。※書き出しは保存済みの内容です。</p>
     </div>
 
     <div class="modal-actions">
       <button class="btn btn-cancel" onclick="closeSettings()">キャンセル</button>
-      <button class="btn btn-save" onclick="saveSettings()">💾 保存</button>
+      <button class="btn btn-save" onclick="saveSettings()">保存</button>
     </div>
   </div>
 </div>
@@ -721,6 +807,7 @@ function loadSettings() {
     customJp: !!s.customJp,
     customEn: !!s.customEn,
     langMode: ['both','en','jp'].includes(s.langMode) ? s.langMode : 'both',
+    showEnJa: s.showEnJa !== false,   // 英語トピックの和訳を表示するか
     classes: classes,
     activeClass: activeClass
   };
@@ -762,6 +849,28 @@ function parseRoster(text) {
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c =>
     ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// 「English（和訳）」の末尾の和訳カッコを分離（日本語を含むカッコのみ）
+function splitGloss(text) {
+  const m = String(text).match(/^(.*?)\s*[（(]([^（）()]*[\u3040-\u30ff\u3400-\u9fff][^（）()]*)[）)]\s*$/);
+  return m ? { en: m[1], ja: m[2] } : { en: String(text), ja: '' };
+}
+function setSlotText(el, txt, withGloss) {
+  if (withGloss) {
+    const g = splitGloss(txt);
+    if (g.ja) { el.innerHTML = esc(g.en) + '<span class="ja-gloss">' + esc(g.ja) + '</span>'; return; }
+  }
+  el.textContent = txt;
+}
+function applyGloss() {
+  document.getElementById('enSection').classList.toggle('hide-gloss', !settings.showEnJa);
+  document.getElementById('glossToggle').checked = settings.showEnJa;
+}
+function toggleGloss(on) {
+  settings.showEnJa = !!on;
+  persist();
+  applyGloss();
 }
 
 function getItems(slotId) {
@@ -812,7 +921,7 @@ function playFanfare() {
 // ===== 紙吹雪 =====
 function launchConfetti() {
   const container = document.getElementById('confettiContainer');
-  const colors = ['#f093fb','#f5576c','#fda085','#4facfe','#00f2fe','#43e97b','#ffd700','#ff6b6b'];
+  const colors = ['#0E4A6B','#5EC4D8','#B85A44','#BFE6EE','#F0C9BC','#15202B'];
   for (let i = 0; i < 40; i++) {
     const c = document.createElement('div');
     c.className = 'confetti';
@@ -847,7 +956,7 @@ function spin(slotId) {
   if (spinning[slotId]) return;
   const cfg = SLOTS[slotId];
   const items = getItems(slotId);
-  if (!items.length) { alert('項目がありません。⚙️設定から追加してください。'); return; }
+  if (!items.length) { alert('項目がありません。「設定」から追加してください。'); return; }
 
   const key = histKey(cfg, slotId);
   const elig = eligibleIndices(items, key);
@@ -859,6 +968,7 @@ function spin(slotId) {
   const badge  = document.getElementById(slotId + 'Badge'); // topicのみ
 
   const isEn = cfg.lang === 'en';
+  const withGloss = cfg.kind === 'topic' && isEn;
   btn.disabled = true;
   textEl.className = 'slot-text' + (isEn ? ' en-text' : '');
   slotEl.classList.add('spinning');
@@ -870,7 +980,7 @@ function spin(slotId) {
   const textOf = (it) => (it && typeof it === 'object') ? it.main : it;
 
   function tick() {
-    textEl.textContent = textOf(items[Math.floor(Math.random() * items.length)]);
+    setSlotText(textEl, textOf(items[Math.floor(Math.random() * items.length)]), withGloss);
     playTick();
     count++;
 
@@ -884,7 +994,7 @@ function spin(slotId) {
         textEl.innerHTML = '<span class="furi">' + esc(item.furi) + '</span>' +
                            '<span class="main">' + esc(item.main) + '</span>';
       } else {
-        textEl.textContent = textOf(item);
+        setSlotText(textEl, textOf(item), withGloss);
       }
       textEl.classList.add('decided');
       slotEl.classList.remove('spinning');
@@ -1010,6 +1120,7 @@ function applyLangMode() {
   const m = settings.langMode;
   document.getElementById('jpSection').style.display = (m === 'en') ? 'none' : '';
   document.getElementById('enSection').style.display = (m === 'jp') ? 'none' : '';
+  document.body.classList.toggle('lang-single', m !== 'both');
 }
 
 // ===== トピックを最新（デフォルト）に戻す =====
@@ -1055,7 +1166,7 @@ function updateNameModeFields() {
 }
 function updateRosterCount() {
   const n = parseRoster(document.getElementById('rosterInput').value).length;
-  document.getElementById('rosterCount').textContent = n ? ('✅ ' + n + '名 読み込み') : '';
+  document.getElementById('rosterCount').textContent = n ? ('✓ ' + n + '名 読み込み') : '';
 }
 document.getElementById('modeNumber').addEventListener('change', updateNameModeFields);
 document.getElementById('modeList').addEventListener('change', updateNameModeFields);
@@ -1092,8 +1203,8 @@ function renderTimer(key) {
 function setToggleLabel(key) {
   const t = timers[key];
   const btn = document.getElementById(key + 'TimerBtn');
-  const start = key === 'jp' ? '▶ スタート' : '▶ Start';
-  const pause = key === 'jp' ? '⏸ 一時停止' : '⏸ Pause';
+  const start = key === 'jp' ? 'スタート' : 'Start';
+  const pause = key === 'jp' ? '一時停止' : 'Pause';
   btn.textContent = t.running ? pause : start;
   btn.classList.toggle('pause', t.running);
 }
@@ -1198,6 +1309,7 @@ document.getElementById('helpModal').addEventListener('click', (e) => {
 // ===== 初期表示 =====
 renderMainClassSelect();
 applyLangMode();
+applyGloss();
 </script>
 </body>
 </html>
