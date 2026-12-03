@@ -393,6 +393,103 @@
     margin-top: 16px; text-align: left;
   }
 
+  /* ===== クラス登録モーダル ===== */
+  .modal.modal-wide { max-width: 1100px; }
+  .cm-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 28px; margin-bottom: 18px; }
+  .cm-side { border-right: 1px solid var(--line); padding-right: 24px; }
+  .cm-side-label, .cm-step-head {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 10px;
+  }
+  .cm-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .cm-list button {
+    width: 100%; text-align: left;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    border: 1px solid transparent; background: transparent; border-radius: 10px;
+    padding: 10px 12px; font-family: inherit; font-size: 0.92rem; font-weight: 700; color: var(--ink-2);
+    cursor: pointer; transition: background .15s;
+  }
+  .cm-list button:hover { background: var(--soft); }
+  .cm-list button.active { background: var(--brand-shinkai-light); border-color: var(--brand-shinkai); color: var(--brand-shinkai); }
+  .cm-list .cm-list-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cm-list .cm-list-count { font-size: 0.75rem; font-weight: 400; color: var(--muted); white-space: nowrap; }
+  .cm-add {
+    width: 100%; border: 1px dashed var(--line-strong); background: var(--surface); color: var(--brand-shinkai);
+    border-radius: 10px; padding: 11px 12px; font-family: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+  }
+  .cm-add:hover { border-color: var(--brand-shinkai); background: var(--brand-shinkai-light); }
+  .cm-step { margin-bottom: 22px; }
+  .cm-step-head { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 0.95rem; letter-spacing: 0.02em; }
+  .cm-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--brand-shinkai); color: #fff; font-family: 'Lexend', sans-serif; font-size: 0.78rem;
+  }
+  .cm-count { margin-left: auto; font-size: 0.85rem; color: var(--brand-shinkai); }
+  .cm-input, .cm-table input {
+    width: 100%; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--soft); color: var(--ink);
+    font-family: inherit; font-size: 1rem; padding: 10px 14px;
+  }
+  .cm-input { max-width: 440px; font-weight: 700; }
+  .cm-input:focus, .cm-table input:focus { outline: none; border-color: var(--brand-shinkai); background: var(--surface); }
+  .cm-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .cm-tool {
+    border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+    border-radius: 999px; padding: 9px 18px; font-family: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+  }
+  .cm-tool:hover { border-color: var(--brand-shinkai); color: var(--brand-shinkai); }
+  .cm-tool.primary { background: var(--brand-shinkai); border-color: var(--brand-shinkai); color: #fff; }
+  .cm-tool.primary:hover { filter: brightness(1.15); color: #fff; }
+  .cm-tip { font-size: 0.8rem; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+  .cm-table-wrap {
+    max-height: 46vh; overflow: auto;
+    border: 1px solid var(--line); border-radius: 12px;
+  }
+  .cm-table { width: 100%; min-width: 560px; border-collapse: collapse; }
+  .cm-table th {
+    position: sticky; top: 0; z-index: 1;
+    background: var(--soft); color: var(--ink-2);
+    font-size: 0.78rem; font-weight: 700; text-align: left;
+    padding: 9px 8px; border-bottom: 1px solid var(--line);
+  }
+  .cm-table td { padding: 4px 4px; border-bottom: 1px solid var(--line); }
+  .cm-table tr:last-child td { border-bottom: none; }
+  .cm-table input { font-size: 0.92rem; padding: 7px 9px; background: transparent; border-color: transparent; border-radius: 8px; }
+  .cm-table input:hover { border-color: var(--line); }
+  .cm-table .c-s { width: 76px; }
+  .cm-table .c-no { width: 92px; }
+  .cm-table .c-x { width: 40px; text-align: center; }
+  .cm-row-del {
+    border: none; background: transparent; color: var(--muted); cursor: pointer;
+    width: 30px; height: 30px; border-radius: 50%; font-size: 1.05rem; line-height: 1;
+  }
+  .cm-row-del:hover { background: var(--soft); color: var(--danger); }
+  .cm-row-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .cm-fallback { font-size: 0.85rem; color: var(--ink-2); margin-top: 16px; line-height: 2; }
+  .cm-fallback input[type=number] { width: 76px; padding: 5px 10px; font-size: 0.95rem; }
+  .cm-danger { border-top: 1px solid var(--line); padding-top: 16px; }
+  .cm-del-class {
+    border: none; background: transparent; color: var(--danger);
+    font-family: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; padding: 4px 0;
+  }
+  .cm-del-class:hover { text-decoration: underline; }
+  .cm-flash { animation: cmFlash 1.2s ease-out; }
+  @keyframes cmFlash { from { background: var(--brand-shinkai-light); } to { background: transparent; } }
+  .name-slot .slot-text.decided .meta {
+    display: block;
+    font-size: 0.95rem; font-weight: 700;
+    color: var(--ink-2);
+    letter-spacing: 0.08em;
+    margin-bottom: 2px;
+  }
+  @media (max-width: 760px) {
+    .cm-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .cm-side { border-right: none; padding-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+    .modal.modal-wide { padding: 26px 18px 24px; }
+  }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
   /* ===== 和訳トグル ===== */
   .gloss-toggle {
     position: absolute; top: 0; right: 0;
@@ -470,6 +567,7 @@
         <select id="mainClassSelect" onchange="switchClass(this.value)" aria-label="クラスを選ぶ"></select>
       </div>
       <div class="toolbar">
+        <button class="tool-btn" onclick="openClassModal()">クラス登録</button>
         <button class="tool-btn" onclick="openHelp()">使い方</button>
         <button class="tool-btn" onclick="openSettings()">設定</button>
       </div>
@@ -594,7 +692,7 @@
     <h2>使い方</h2>
     <p class="hint">はじめての方へ。3ステップで使えます。</p>
     <ol class="help-steps">
-      <li><b>設定</b>で自分のクラスを登録（出席番号だけでもOK／名簿を貼り付けると氏名・ふりがな表示）。トピックはそのまま使えます。</li>
+      <li><b>クラス登録</b>でクラスを作り、生徒を登録（Excelのひな形で一括取り込みもOK。登録しなければ出席番号で選びます）。トピックはそのまま使えます。</li>
       <li><b>トピックを決める</b>でお題をスロットで決定、<b>発表者を決める</b>で話す人をランダムに選出。</li>
       <li><b>タイマー</b>（1秒〜10分）で話す時間を計れます。一度出たお題・人は、しばらく出ません。</li>
     </ol>
@@ -605,10 +703,70 @@
       ・設定は「設定」から<b>書き出し／読み込み</b>でき、別の端末へ移せます。
     </p>
     <div class="help-note">
-      入力した名簿・設定は<b>この端末のブラウザ内だけ</b>に保存され、外部サーバーには送信されません。共用PCでは、授業後に「設定」から消すか、ご自身の端末でお使いください。
+      入力した名簿・設定は<b>この端末のブラウザ内だけ</b>に保存され、外部サーバーには送信されません。共用PCでは、授業後に「クラス登録」から消すか、ご自身の端末でお使いください。
     </div>
     <div class="modal-actions">
       <button class="btn btn-save" onclick="closeHelp()">とじる</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== クラス登録モーダル ===== -->
+<div class="modal-overlay" id="classModal">
+  <div class="modal modal-wide" role="dialog" aria-labelledby="cmTitle">
+    <h2 id="cmTitle">クラス登録</h2>
+    <p class="hint">クラスを作って、生徒を登録します。空欄の項目があっても登録できます（例：大学なら「学年」「クラス」は空欄でOK）。</p>
+
+    <div class="cm-layout">
+      <aside class="cm-side">
+        <div class="cm-side-label">クラス一覧</div>
+        <ul class="cm-list" id="cmClassList"></ul>
+        <button type="button" class="cm-add" onclick="cmAddClass()">＋ クラスを追加</button>
+      </aside>
+
+      <section class="cm-editor">
+        <div class="cm-step">
+          <div class="cm-step-head"><span class="cm-num">1</span>クラス名</div>
+          <input type="text" id="cmClassName" class="cm-input" maxlength="40" placeholder="例：1年3組／英語コミュニケーションⅠ" oninput="cmOnName(this.value)" aria-label="クラス名">
+        </div>
+
+        <div class="cm-step">
+          <div class="cm-step-head"><span class="cm-num">2</span>生徒を登録 <span class="cm-count" id="cmCount"></span></div>
+          <div class="cm-tools">
+            <button type="button" class="cm-tool" onclick="downloadRosterTemplate()">Excelのひな形をダウンロード</button>
+            <button type="button" class="cm-tool primary" onclick="document.getElementById('rosterFile').click()">Excelから取り込む</button>
+            <input type="file" id="rosterFile" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" style="display:none" onchange="importRosterFile(event)">
+          </div>
+          <p class="cm-tip">ひな形に記入して取り込むほか、Excelの表をコピーして下の表に直接貼り付けることもできます（Ctrl+V／⌘+V）。</p>
+          <div class="cm-table-wrap">
+            <table class="cm-table">
+              <thead>
+                <tr>
+                  <th class="c-s">学年</th><th class="c-s">クラス</th><th class="c-no">出席番号</th>
+                  <th>氏名</th><th>ふりがな</th><th class="c-x"><span class="sr-only">削除</span></th>
+                </tr>
+              </thead>
+              <tbody id="cmRows"></tbody>
+            </table>
+          </div>
+          <div class="cm-row-actions">
+            <button type="button" class="timer-btn" onclick="cmAddRows(1)">＋1行</button>
+            <button type="button" class="timer-btn" onclick="cmAddRows(5)">＋5行</button>
+            <button type="button" class="timer-btn timer-reset" onclick="cmClearRows()">全員を削除</button>
+          </div>
+          <p class="cm-fallback" id="cmFallback">生徒を登録しない場合は、出席番号 1〜<input type="number" id="cmClassSize" min="1" max="100" aria-label="人数"> 番 からランダムに選びます。</p>
+        </div>
+
+        <div class="cm-danger">
+          <button type="button" class="cm-del-class" onclick="cmDeleteClass()">このクラスを削除</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="help-note">名簿は<b>この端末のブラウザ内だけ</b>に保存され、外部には送信されません。</div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeClassModal()">キャンセル</button>
+      <button class="btn btn-save" onclick="saveClassModal()">保存</button>
     </div>
   </div>
 </div>
@@ -617,44 +775,7 @@
 <div class="modal-overlay" id="settingsModal">
   <div class="modal">
     <h2>設定</h2>
-    <p class="hint">変更内容はこのブラウザに保存されます。複数クラスの登録や、設定の書き出し／読み込みもできます。</p>
-
-    <div class="field">
-      <label>クラス（発表者セット）</label>
-      <div class="class-edit-row">
-        <select id="classSelect" onchange="onClassSelectChange()"></select>
-        <button type="button" class="timer-btn" onclick="addClass()">＋追加</button>
-        <button type="button" class="timer-btn" onclick="renameClass()">名前変更</button>
-        <button type="button" class="timer-btn timer-reset" onclick="deleteClass()">削除</button>
-      </div>
-      <p style="font-size:0.8rem;color:var(--muted);margin-top:6px;">複数クラスを登録でき、メイン画面でワンタップ切替。下の設定は「選択中のクラス」に保存されます。</p>
-    </div>
-
-    <div class="field">
-      <label>発表者の決め方（選択中のクラス）</label>
-      <div class="name-mode">
-        <label><input type="radio" name="nameMode" value="number" id="modeNumber"> 出席番号</label>
-        <label><input type="radio" name="nameMode" value="list" id="modeList"> 名前リスト</label>
-        <label><input type="radio" name="nameMode" value="roster" id="modeRoster"> 名簿</label>
-      </div>
-      <div id="numberField">
-        出席番号 1 〜 <input type="number" id="classSize" min="1" max="100" value="40"> 番
-      </div>
-      <div id="listField" style="display:none">
-        <label style="font-weight:400; font-size:0.85rem; color:var(--muted); margin-bottom:6px;">
-          <input type="checkbox" id="numberNames" checked> 各行の先頭に出席番号を自動で付ける（1行目＝1番）
-        </label>
-        <textarea id="namesInput" placeholder="出席番号順に1行に1人ずつ&#10;例：&#10;田中&#10;佐藤&#10;山田"></textarea>
-      </div>
-      <div id="rosterField" style="display:none">
-        <p style="font-size:0.82rem; color:var(--muted); line-height:1.6; margin-bottom:8px;">
-          Excelの <b>クラス / 出席番号 / 氏名 / ふりがな</b> の列をまとめてコピーし、下に貼り付けてください。<br>
-          （タブ・カンマ区切りに対応。先頭の見出し行は自動で除外されます）
-        </p>
-        <textarea id="rosterInput" placeholder="3	1	山田太郎	やまだ たろう&#10;3	2	佐藤花子	さとう はなこ&#10;4	1	鈴木一郎	すずき いちろう"></textarea>
-        <p id="rosterCount" style="font-size:0.8rem; color:var(--brand-shinkai); font-weight:700; margin-top:6px;"></p>
-      </div>
-    </div>
+    <p class="hint">トピックの編集と、設定の書き出し／読み込みができます。クラスと生徒は、画面上部の「クラス登録」から。</p>
 
     <div class="field">
       <label>日本語トピック <button type="button" class="reset-link" onclick="resetTopics('jp')">最新に戻す</button></label>
@@ -781,16 +902,24 @@ const SLOTS = {
 
 let settings = loadSettings();
 
-// 1クラス分（発表者セット）の値を整える
+// 1クラス分の値を整える（旧形式：出席番号／名前リスト／名簿 からも移行）
+function normalizeStudent(s) {
+  const f = v => (v == null ? '' : String(v)).trim();
+  s = s || {};
+  return { grade: f(s.grade), cls: f(s.cls), no: f(s.no), name: f(s.name), furi: f(s.furi) };
+}
 function normalizeClass(c) {
   c = c || {};
+  let students;
+  if (Array.isArray(c.students)) students = c.students;
+  else if (c.nameMode === 'roster' && Array.isArray(c.roster)) students = c.roster;
+  else if (c.nameMode === 'list' && Array.isArray(c.names))
+    students = c.names.map((n, i) => ({ no: c.numberNames !== false ? String(i + 1) : '', name: n }));
+  else students = [];
   return {
     name: (c.name && String(c.name).trim()) || 'クラス',
-    nameMode: ['number','list','roster'].includes(c.nameMode) ? c.nameMode : 'number',
-    classSize: Math.max(1, Math.min(100, parseInt(c.classSize) || 40)),
-    names: Array.isArray(c.names) ? c.names : [],
-    numberNames: c.numberNames !== false,
-    roster: Array.isArray(c.roster) ? c.roster : []
+    students: students.map(normalizeStudent).filter(s => s.grade || s.cls || s.no || s.name || s.furi),
+    classSize: Math.max(1, Math.min(100, parseInt(c.classSize) || 40))
   };
 }
 
@@ -834,34 +963,22 @@ function loadSettings() {
 function activeCls() { return settings.classes[settings.activeClass] || settings.classes[0]; }
 function persist() { try { localStorage.setItem('miniTalkSettings', JSON.stringify(settings)); } catch(e) {} }
 
+// 「3」→「3組」のように、数字だけの時に単位を付ける
+function unitLabel(v, u) { return /^\d+$/.test(v) ? v + u : (v || ''); }
+function studentMeta(s) {
+  return [unitLabel(s.grade, '年') + unitLabel(s.cls, '組'), unitLabel(s.no, '番')].filter(Boolean).join(' ');
+}
 function getNames() {
   const c = activeCls();
-  if (c.nameMode === 'roster' && c.roster.length) {
-    return c.roster.map(r => ({
-      main: (r.cls ? r.cls + '組 ' : '') + (r.no ? r.no + '番 ' : '') + r.name,
-      furi: r.furi || ''
-    }));
-  }
-  if (c.nameMode === 'list' && c.names.length) {
-    if (c.numberNames) {
-      return c.names.map((name, i) => (i + 1) + '番 ' + name);
-    }
-    return c.names.slice();
+  if (c.students.length) {
+    return c.students.map((s, i) => {
+      const meta = studentMeta(s);
+      if (s.name) return { main: s.name, furi: s.furi, meta: meta, key: i + '|' + s.name };
+      return { main: meta || s.furi || (i + 1) + '番', furi: '', meta: '', key: i + '|' };
+    });
   }
   const n = Math.max(1, Math.min(100, c.classSize || 40));
   return Array.from({length: n}, (_, i) => (i + 1) + '番');
-}
-
-// 名簿テキスト（Excel貼り付け）を解析
-function parseRoster(text) {
-  return text.split('\n').map(line => {
-    const parts = (line.includes('\t') ? line.split('\t') : line.split(','))
-      .map(s => (s || '').trim());
-    let [cls, no, name, furi] = [parts[0]||'', parts[1]||'', parts[2]||'', parts[3]||''];
-    name = name.replace(/　/g, '');        // 氏名内の全角スペースを除去
-    furi = furi.replace(/　/g, ' ').trim(); // ふりがなの全角スペースは半角に
-    return { cls: cls.replace(/[^0-9]/g, ''), no: no.replace(/[^0-9]/g, ''), name, furi };
-  }).filter(r => r.name && r.name !== '氏名' && !/^Lesson/i.test(r.name));
 }
 
 function esc(s) {
@@ -960,7 +1077,7 @@ const spinning = {};
 // 一度出たものはしばらく出さない（クールダウン）。発表者は日本語・英語で共通の履歴。
 const pickHistory = { jpTopic: [], enTopic: [], names: [] };
 const histKey = (cfg, slotId) => cfg.kind === 'name' ? 'names' : slotId;
-const itemValue = (it) => (it && typeof it === 'object') ? it.main : it;
+const itemValue = (it) => (it && typeof it === 'object') ? (it.key || it.main) : it;
 
 // recent に含まれないものから候補を作る（全部除外されたら全件を候補に）
 function eligibleIndices(items, key) {
@@ -1008,8 +1125,9 @@ function spin(slotId) {
       // 履歴に記録（最新を先頭に、プール件数まで保持）
       pickHistory[key].unshift(itemValue(item));
       if (pickHistory[key].length > items.length) pickHistory[key].length = items.length;
-      if (item && typeof item === 'object' && item.furi) {
-        textEl.innerHTML = '<span class="furi">' + esc(item.furi) + '</span>' +
+      if (item && typeof item === 'object') {
+        textEl.innerHTML = (item.meta ? '<span class="meta">' + esc(item.meta) + '</span>' : '') +
+                           (item.furi ? '<span class="furi">' + esc(item.furi) + '</span>' : '') +
                            '<span class="main">' + esc(item.main) + '</span>';
       } else {
         setSlotText(textEl, textOf(item), withGloss);
@@ -1037,71 +1155,496 @@ function spin(slotId) {
   tick();
 }
 
-// ===== 設定モーダル：クラス管理 =====
-let modalClasses = [];   // 編集中のクラス配列（保存時にsettingsへ反映）
-let modalActive = 0;     // 編集中のクラスのインデックス
+// ===== クラス登録モーダル =====
+const FIELDS = ['grade', 'cls', 'no', 'name', 'furi'];
+let cmClasses = [];   // 編集中のクラス配列（保存時に settings へ反映）
+let cmIndex = 0;      // 編集中のクラス
+let cmSnapshot = '';  // 開いた時の状態（キャンセル時の確認用）
 
-function classFieldsToObj() {
-  return normalizeClass({
-    name: (modalClasses[modalActive] && modalClasses[modalActive].name) || 'クラス',
-    nameMode: document.querySelector('input[name="nameMode"]:checked').value,
-    classSize: parseInt(document.getElementById('classSize').value) || 40,
-    names: document.getElementById('namesInput').value.split('\n').map(s => s.trim()).filter(Boolean),
-    numberNames: document.getElementById('numberNames').checked,
-    roster: parseRoster(document.getElementById('rosterInput').value)
+function openClassModal() {
+  cmClasses = JSON.parse(JSON.stringify(settings.classes));
+  cmIndex = Math.min(settings.activeClass, cmClasses.length - 1);
+  cmSnapshot = JSON.stringify(cmClasses.map(normalizeClass));
+  cmRender();
+  document.getElementById('classModal').classList.add('open');
+}
+function closeClassModal(force) {
+  if (!force) {
+    cmCommit();
+    if (JSON.stringify(cmClasses.map(normalizeClass)) !== cmSnapshot &&
+        !confirm('保存していない変更があります。保存せずに閉じますか？')) return;
+  }
+  document.getElementById('classModal').classList.remove('open');
+}
+function saveClassModal() {
+  cmCommit();
+  settings.classes = cmClasses.map(normalizeClass);
+  settings.activeClass = Math.min(cmIndex, settings.classes.length - 1);
+  persist();
+  pickHistory.names = [];
+  renderMainClassSelect();
+  resetNameSlots();
+  closeClassModal(true);
+}
+
+// 表の内容を、編集中のクラスへ書き戻す
+function cmCommit() {
+  const c = cmClasses[cmIndex];
+  if (!c) return;
+  c.students = cmReadRows().filter(rowHasValue);
+  c.classSize = Math.max(1, Math.min(100, parseInt(document.getElementById('cmClassSize').value) || 40));
+  c.name = document.getElementById('cmClassName').value.trim() || 'クラス';
+}
+function rowHasValue(r) { return FIELDS.some(f => r[f]); }
+function cmReadRows() {
+  return Array.from(document.querySelectorAll('#cmRows tr')).map(tr => {
+    const r = {};
+    tr.querySelectorAll('input').forEach(inp => { r[inp.dataset.f] = inp.value.trim(); });
+    return r;
   });
 }
-function saveClassFields(i) { modalClasses[i] = classFieldsToObj(); }
-function loadClassFields(i) {
-  const c = modalClasses[i];
-  document.getElementById('modeNumber').checked = c.nameMode === 'number';
-  document.getElementById('modeList').checked = c.nameMode === 'list';
-  document.getElementById('modeRoster').checked = c.nameMode === 'roster';
-  document.getElementById('classSize').value = c.classSize;
-  document.getElementById('numberNames').checked = c.numberNames;
-  document.getElementById('namesInput').value = c.names.join('\n');
-  document.getElementById('rosterInput').value = c.roster
-    .map(r => [r.cls, r.no, r.name, r.furi].join('\t')).join('\n');
-  updateNameModeFields();
-  updateRosterCount();
+
+function cmRender() {
+  const c = cmClasses[cmIndex];
+  document.getElementById('cmClassName').value = c.name;
+  document.getElementById('cmClassSize').value = c.classSize || 40;
+  const rows = (c.students || []).slice();
+  cmRenderRows(rows);
+  cmRenderList();
 }
-function renderSettingsClassSelect() {
-  const sel = document.getElementById('classSelect');
-  sel.innerHTML = modalClasses.map((c, i) => '<option value="' + i + '">' + esc(c.name) + '</option>').join('');
-  sel.value = String(modalActive);
+function cmRenderList() {
+  const list = document.getElementById('cmClassList');
+  list.innerHTML = cmClasses.map((c, i) => {
+    const n = (c.students || []).filter(rowHasValue).length;
+    const count = n ? n + '名' : '番号のみ';
+    return '<li><button type="button" class="' + (i === cmIndex ? 'active' : '') + '" onclick="cmSelect(' + i + ')"' +
+      (i === cmIndex ? ' aria-current="true"' : '') + '>' +
+      '<span class="cm-list-name">' + esc(c.name || 'クラス') + '</span>' +
+      '<span class="cm-list-count">' + count + '</span></button></li>';
+  }).join('');
 }
-function onClassSelectChange() {
-  saveClassFields(modalActive);
-  modalActive = parseInt(document.getElementById('classSelect').value) || 0;
-  loadClassFields(modalActive);
+function cmRenderRows(rows) {
+  while (rows.length < 5) rows.push({});
+  const cell = (r, f, cls) => '<td' + (cls ? ' class="' + cls + '"' : '') + '><input type="text" data-f="' + f +
+    '" value="' + esc(r[f] || '') + '" aria-label="' + FIELD_LABEL[f] + '"' +
+    (f === 'grade' || f === 'cls' || f === 'no' ? ' inputmode="text"' : '') + '></td>';
+  document.getElementById('cmRows').innerHTML = rows.map(r =>
+    '<tr>' + cell(r, 'grade', 'c-s') + cell(r, 'cls', 'c-s') + cell(r, 'no', 'c-no') +
+    cell(r, 'name') + cell(r, 'furi') +
+    '<td class="c-x"><button type="button" class="cm-row-del" onclick="cmDelRow(this)" aria-label="この行を削除">×</button></td></tr>'
+  ).join('');
+  cmUpdateCount();
 }
-function addClass() {
-  saveClassFields(modalActive);
-  modalClasses.push(normalizeClass({ name: 'クラス' + (modalClasses.length + 1) }));
-  modalActive = modalClasses.length - 1;
-  renderSettingsClassSelect();
-  loadClassFields(modalActive);
+const FIELD_LABEL = { grade: '学年', cls: 'クラス', no: '出席番号', name: '氏名', furi: 'ふりがな' };
+
+function cmUpdateCount() {
+  const n = cmReadRows().filter(rowHasValue).length;
+  document.getElementById('cmCount').textContent = n ? n + '名 登録' : '未登録（出席番号で選びます）';
+  document.getElementById('cmFallback').style.display = n ? 'none' : '';
+  cmClasses[cmIndex].students = cmReadRows().filter(rowHasValue);
+  cmRenderList();
 }
-function renameClass() {
-  const cur = modalClasses[modalActive].name;
-  const nn = prompt('クラスの名前を入力してください（例：1年3組）', cur);
-  if (nn && nn.trim()) { modalClasses[modalActive].name = nn.trim(); renderSettingsClassSelect(); }
+function cmSelect(i) {
+  cmCommit();
+  cmIndex = i;
+  cmRender();
 }
-function deleteClass() {
-  if (modalClasses.length <= 1) { alert('クラスは最低1つ必要です。'); return; }
-  if (!confirm('「' + modalClasses[modalActive].name + '」を削除しますか？')) return;
-  modalClasses.splice(modalActive, 1);
-  modalActive = 0;
-  renderSettingsClassSelect();
-  loadClassFields(modalActive);
+function cmOnName(v) {
+  cmClasses[cmIndex].name = v.trim() || 'クラス';
+  cmRenderList();
+}
+function cmAddClass() {
+  cmCommit();
+  cmClasses.push(normalizeClass({ name: '新しいクラス' }));
+  cmIndex = cmClasses.length - 1;
+  cmRender();
+  const inp = document.getElementById('cmClassName');
+  inp.focus(); inp.select();
+}
+function cmDeleteClass() {
+  if (cmClasses.length <= 1) { alert('クラスは最低1つ必要です。'); return; }
+  if (!confirm('「' + cmClasses[cmIndex].name + '」を削除しますか？（「保存」を押すまで確定しません）')) return;
+  cmClasses.splice(cmIndex, 1);
+  cmIndex = Math.max(0, cmIndex - 1);
+  cmRender();
+}
+function cmAddRows(n) {
+  const rows = cmReadRows();
+  for (let i = 0; i < n; i++) rows.push({});
+  cmRenderRows(rows);
+  const inputs = document.querySelectorAll('#cmRows tr:nth-last-child(' + n + ') input[data-f="name"]');
+  if (inputs[0]) inputs[0].focus();
+}
+function cmDelRow(btn) {
+  btn.closest('tr').remove();
+  cmRenderRows(cmReadRows());
+}
+function cmClearRows() {
+  const n = cmReadRows().filter(rowHasValue).length;
+  if (n && !confirm('このクラスの生徒 ' + n + '名を、表から削除しますか？（「保存」を押すまで確定しません）')) return;
+  cmRenderRows([]);
+}
+
+// 見出し行（学年・クラス・氏名…）なら、列の対応表を返す
+const HEADER_RE = [
+  ['furi',  /ふりがな|フリガナ|よみ|読み|カナ/i],
+  ['name',  /氏名|名前|生徒名|^name$/i],
+  ['grade', /学年/],
+  ['cls',   /クラス|^組$|class/i],
+  ['no',    /出席|番号|^番$|^no\.?$/i]
+];
+function headerMap(cells) {
+  const map = {};
+  let hit = 0;
+  const filled = cells.filter(c => String(c || '').trim()).length;
+  cells.forEach((c, i) => {
+    const v = String(c || '').trim();
+    if (!v) return;
+    for (const [f, re] of HEADER_RE) {
+      if (!(f in map) && re.test(v)) { map[f] = i; hit++; break; }
+    }
+  });
+  return (hit >= 2 || (hit >= 1 && hit === filled)) ? map : null;
+}
+// 数値（Excelの 3 / 3.0 など）をそろえる
+function cleanCell(v) {
+  let s = String(v == null ? '' : v).trim();
+  if (/^\d+\.0+$/.test(s)) s = s.replace(/\.0+$/, '');
+  return s;
+}
+// 2次元配列 → 生徒の配列（見出しがあれば見出しで、なければ 学年/クラス/番号/氏名/ふりがな の順）
+function rowsToStudents(table) {
+  let map = null, start = 0;
+  for (let i = 0; i < Math.min(table.length, 5); i++) {
+    const m = headerMap(table[i] || []);
+    if (m) { map = m; start = i + 1; break; }
+  }
+  if (!map) map = { grade: 0, cls: 1, no: 2, name: 3, furi: 4 };
+  return table.slice(start).map(row => {
+    const r = {};
+    FIELDS.forEach(f => { r[f] = f in map ? cleanCell(row[map[f]]) : ''; });
+    return r;
+  }).filter(rowHasValue);
+}
+
+// Excel からの貼り付け（タブ区切り）を、カーソル位置から表に流し込む
+document.getElementById('cmRows').addEventListener('paste', (e) => {
+  const t = e.target;
+  if (!t.dataset || !t.dataset.f) return;
+  const text = (e.clipboardData || window.clipboardData).getData('text') || '';
+  const body = text.replace(/\r/g, '').replace(/\n+$/, '');
+  if (!/[\t\n]/.test(body)) return;            // 1セル分なら普通に貼り付け
+  e.preventDefault();
+  let table = body.split('\n').map(l => l.split('\t'));
+  const rows = cmReadRows();
+  let rowIdx = Array.from(document.querySelectorAll('#cmRows tr')).indexOf(t.closest('tr'));
+  const map = headerMap(table[0] || []);
+  let fill;
+  if (map) {                                   // 見出し付き：見出しで列を判断
+    fill = rowsToStudents(table);
+  } else {                                     // 見出しなし：カーソルの列から右へ
+    const startCol = FIELDS.indexOf(t.dataset.f);
+    fill = table.map(cells => {
+      const r = {};
+      cells.forEach((v, j) => { const f = FIELDS[startCol + j]; if (f) r[f] = cleanCell(v); });
+      return r;
+    });
+  }
+  fill.forEach((r, k) => {
+    const i = rowIdx + k;
+    rows[i] = Object.assign(rows[i] || {}, r);
+  });
+  cmRenderRows(rows);
+  cmFlash();
+});
+// Enter で下のセルへ（最後の行なら1行追加）
+document.getElementById('cmRows').addEventListener('keydown', (e) => {
+  const t = e.target;
+  if (e.key !== 'Enter' || e.isComposing || !t.dataset || !t.dataset.f) return;
+  e.preventDefault();
+  const tr = t.closest('tr');
+  let next = tr.nextElementSibling;
+  if (!next) { cmAddRows(1); next = document.querySelector('#cmRows tr:last-child'); }
+  const inp = next.querySelector('input[data-f="' + t.dataset.f + '"]');
+  if (inp) inp.focus();
+});
+document.getElementById('cmRows').addEventListener('input', cmUpdateCount);
+function cmFlash() {
+  const w = document.querySelector('.cm-table-wrap');
+  w.classList.remove('cm-flash'); void w.offsetWidth; w.classList.add('cm-flash');
+}
+
+// ===== Excel（.xlsx / .csv）から取り込む =====
+async function importRosterFile(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  ev.target.value = '';
+  if (!file) return;
+  let table;
+  try {
+    const buf = await file.arrayBuffer();
+    if (/\.csv$/i.test(file.name)) table = parseCsv(decodeText(buf));
+    else table = await readXlsx(buf);
+  } catch (err) {
+    alert(err && err.message === 'nodecomp'
+      ? 'このブラウザでは Excel ファイルを読み込めませんでした。Chrome / Edge / Safari の最新版でお試しいただくか、Excel の表をコピーして表に貼り付けてください。'
+      : '読み込めませんでした。ダウンロードしたひな形（.xlsx）か CSV ファイルを選んでください。');
+    return;
+  }
+  const students = rowsToStudents(table);
+  if (!students.length) { alert('生徒の情報が見つかりませんでした。「名簿」シートの2行目から入力してください。'); return; }
+  const cur = cmReadRows().filter(rowHasValue).length;
+  if (cur && !confirm('今の ' + cur + '名 を、ファイルの ' + students.length + '名 で置き換えます。よろしいですか？')) return;
+  // クラス名が未設定なら、全員同じ学年・クラスのときに「1年3組」を提案
+  const nameInp = document.getElementById('cmClassName');
+  if (/^(新しいクラス|クラス\d*)$/.test(nameInp.value.trim())) {
+    const g = new Set(students.map(s => s.grade)), c = new Set(students.map(s => s.cls));
+    if (g.size === 1 && c.size === 1) {
+      const auto = (unitLabel([...g][0], '年') + unitLabel([...c][0], '組')).trim();
+      if (auto) { nameInp.value = auto; cmOnName(auto); }
+    }
+  }
+  cmRenderRows(students);
+  cmFlash();
+}
+function decodeText(buf) {
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(buf).replace(/^﻿/, ''); }
+  catch (e) { return new TextDecoder('shift_jis').decode(buf); }
+}
+function parseCsv(text) {
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+      else cur += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(cur); rows.push(row); row = []; cur = '';
+    } else cur += ch;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+
+// .xlsx（ZIP + XML）を外部ライブラリなしで読む：最初のシートを2次元配列に
+async function readXlsx(buf) {
+  const u8 = new Uint8Array(buf), dv = new DataView(buf);
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('zip');
+  const count = dv.getUint16(eocd + 10, true);
+  let p = dv.getUint32(eocd + 16, true);
+  const files = {};
+  for (let k = 0; k < count; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+    const nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+    const lho = dv.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nlen));
+    files[name.replace(/^\//, '')] = { method, csize, lho };
+    p += 46 + nlen + xlen + clen;
+  }
+  async function getText(name) {
+    const f = files[name];
+    if (!f) return null;
+    const start = f.lho + 30 + dv.getUint16(f.lho + 26, true) + dv.getUint16(f.lho + 28, true);
+    const data = u8.subarray(start, start + f.csize);
+    let out;
+    if (f.method === 0) out = data;
+    else if (f.method === 8) {
+      if (typeof DecompressionStream === 'undefined') throw new Error('nodecomp');
+      const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      out = new Uint8Array(await new Response(stream).arrayBuffer());
+    } else throw new Error('method');
+    return new TextDecoder().decode(out);
+  }
+  const parse = s => new DOMParser().parseFromString(s, 'application/xml');
+  const tags = (node, tag) => Array.from(node.getElementsByTagNameNS('*', tag));
+
+  // 最初のシートの場所を workbook.xml とその rels から探す
+  let sheetPath = 'xl/worksheets/sheet1.xml';
+  const wb = await getText('xl/workbook.xml');
+  const rels = await getText('xl/_rels/workbook.xml.rels');
+  if (wb && rels) {
+    const first = tags(parse(wb), 'sheet')[0];
+    const rid = first && Array.from(first.attributes).find(a => a.localName === 'id' && a.name !== 'sheetId');
+    const rel = rid && tags(parse(rels), 'Relationship').find(r => r.getAttribute('Id') === rid.value);
+    if (rel) {
+      const target = rel.getAttribute('Target');
+      sheetPath = target.startsWith('/') ? target.slice(1) : 'xl/' + target.replace(/^\.\//, '');
+    }
+  }
+  const ssText = await getText('xl/sharedStrings.xml');
+  const shared = ssText ? tags(parse(ssText), 'si').map(si =>
+    tags(si, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('')) : [];
+  const sheetText = await getText(sheetPath);
+  if (!sheetText) throw new Error('sheet');
+
+  const colIndex = ref => {
+    const m = /^([A-Z]+)/.exec(ref || ''); if (!m) return -1;
+    return m[1].split('').reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1;
+  };
+  const table = [];
+  tags(parse(sheetText), 'row').forEach((row, ri) => {
+    const rIdx = (parseInt(row.getAttribute('r')) || ri + 1) - 1;
+    const cells = [];
+    tags(row, 'c').forEach((c, ci) => {
+      let idx = colIndex(c.getAttribute('r'));
+      if (idx < 0) idx = ci;
+      const type = c.getAttribute('t');
+      const v = tags(c, 'v')[0];
+      let val = '';
+      if (type === 's') val = v ? (shared[parseInt(v.textContent)] || '') : '';
+      else if (type === 'inlineStr') val = tags(c, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('');
+      else val = v ? v.textContent : '';
+      cells[idx] = val;
+    });
+    table[rIdx] = Array.from(cells, x => x == null ? '' : x);
+  });
+  return Array.from(table, r => r || []);
+}
+
+// ===== 取り込み用 Excel ひな形を作ってダウンロード =====
+function downloadRosterTemplate() {
+  const head = ['学年', 'クラス', '出席番号', '氏名', 'ふりがな'];
+  const example = [
+    head.concat(['（説明）']),
+    ['1', '3', '1', '山田　太郎', 'やまだ　たろう', '高校の例'],
+    ['1', '3', '2', '佐藤　花子', 'さとう　はなこ', ''],
+    ['', '', '', '鈴木　一郎', 'すずき　いちろう', '大学など：学年・クラスは空欄でOK'],
+    ['', '', '4', '', '', '出席番号だけでもOK'],
+    [],
+    ['・「名簿」シートの2行目から入力してください（1行目の見出しは消さないでください）。'],
+    ['・空欄があっても大丈夫です。使わない列は空けたままでOKです。'],
+    ['・保存したら、Mini Talk の「クラス登録」→「Excelから取り込む」で選んでください。'],
+    ['・このシート（記入例）は取り込まれません。']
+  ];
+  const widths = [8, 8, 10, 18, 22];
+  const sheets = [
+    { name: '名簿', xml: sheetXml([head], widths, true) },
+    { name: '記入例', xml: sheetXml(example, widths.concat([34]), false) }
+  ];
+  const enc = new TextEncoder();
+  const NS = 'http://schemas.openxmlformats.org';
+  const xmlHead = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const files = [
+    ['[Content_Types].xml', xmlHead +
+      '<Types xmlns="' + NS + '/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      sheets.map((s, i) => '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('') +
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+      '</Types>'],
+    ['_rels/.rels', xmlHead +
+      '<Relationships xmlns="' + NS + '/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="' + NS + '/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+      '</Relationships>'],
+    ['xl/workbook.xml', xmlHead +
+      '<workbook xmlns="' + NS + '/spreadsheetml/2006/main" xmlns:r="' + NS + '/officeDocument/2006/relationships">' +
+      '<bookViews><workbookView activeTab="0"/></bookViews><sheets>' +
+      sheets.map((s, i) => '<sheet name="' + s.name + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join('') +
+      '</sheets></workbook>'],
+    ['xl/_rels/workbook.xml.rels', xmlHead +
+      '<Relationships xmlns="' + NS + '/package/2006/relationships">' +
+      sheets.map((s, i) => '<Relationship Id="rId' + (i + 1) + '" Type="' + NS + '/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>').join('') +
+      '<Relationship Id="rId' + (sheets.length + 1) + '" Type="' + NS + '/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+      '</Relationships>'],
+    ['xl/styles.xml', xmlHead +
+      '<styleSheet xmlns="' + NS + '/spreadsheetml/2006/main">' +
+      '<fonts count="3">' +
+        '<font><sz val="11"/><name val="Yu Gothic"/><family val="2"/></font>' +
+        '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Yu Gothic"/><family val="2"/></font>' +
+        '<font><sz val="10"/><color rgb="FF5A6875"/><name val="Yu Gothic"/><family val="2"/></font>' +
+      '</fonts>' +
+      '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+        '<fill><patternFill patternType="solid"><fgColor rgb="FF0E4A6B"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+      '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+      '<cellXfs count="3">' +
+        '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+        '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>' +
+        '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+      '</cellXfs>' +
+      '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
+      '</styleSheet>']
+  ].concat(sheets.map((s, i) => ['xl/worksheets/sheet' + (i + 1) + '.xml', s.xml]));
+
+  const blob = zipStore(files.map(([name, text]) => ({ name, data: enc.encode(text) })));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'MiniTalk_名簿ひな形.xlsx';
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+}
+function sheetXml(rows, widths, isMain) {
+  const xe = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const col = i => String.fromCharCode(65 + i);
+  const body = rows.map((r, ri) => {
+    const cells = r.map((v, ci) => {
+      if (v === '' || v == null) return '';
+      const ref = col(ci) + (ri + 1);
+      // 1行目＝見出し（深海の帯）、表の外の説明文＝グレー
+      const style = ri === 0 ? ' s="1"' : (ci >= 5 || (!isMain && r.length === 1) ? ' s="2"' : '');
+      if (/^\d+$/.test(v) && ri > 0) return '<c r="' + ref + '"' + style + '><v>' + v + '</v></c>';
+      return '<c r="' + ref + '"' + style + ' t="inlineStr"><is><t xml:space="preserve">' + xe(v) + '</t></is></c>';
+    }).join('');
+    return '<row r="' + (ri + 1) + '">' + cells + '</row>';
+  }).join('');
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<sheetViews><sheetView workbookViewId="0"' + (isMain ? ' tabSelected="1"' : '') + '>' +
+    '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
+    '<sheetFormatPr defaultRowHeight="18"/>' +
+    '<cols>' + widths.map((w, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>').join('') + '</cols>' +
+    '<sheetData>' + body + '</sheetData></worksheet>';
+}
+// 無圧縮 ZIP を作る（.xlsx の入れ物）
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(u8) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function zipStore(files) {
+  const enc = new TextEncoder(), parts = [], central = [];
+  let offset = 0;
+  files.forEach(f => {
+    const nb = enc.encode(f.name), crc = crc32(f.data), size = f.data.length;
+    const lh = new Uint8Array(30 + nb.length), l = new DataView(lh.buffer);
+    l.setUint32(0, 0x04034b50, true); l.setUint16(4, 20, true); l.setUint16(6, 0x0800, true);
+    l.setUint16(12, 0x0021, true);
+    l.setUint32(14, crc, true); l.setUint32(18, size, true); l.setUint32(22, size, true);
+    l.setUint16(26, nb.length, true); lh.set(nb, 30);
+    const ch = new Uint8Array(46 + nb.length), c = new DataView(ch.buffer);
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint16(14, 0x0021, true);
+    c.setUint32(16, crc, true); c.setUint32(20, size, true); c.setUint32(24, size, true);
+    c.setUint16(28, nb.length, true); c.setUint32(42, offset, true); ch.set(nb, 46);
+    parts.push(lh, f.data); central.push(ch);
+    offset += lh.length + size;
+  });
+  const cdSize = central.reduce((a, x) => a + x.length, 0);
+  const end = new Uint8Array(22), e = new DataView(end.buffer);
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
+  e.setUint32(12, cdSize, true); e.setUint32(16, offset, true);
+  return new Blob(parts.concat(central, [end]), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
 }
 
 // ===== 設定モーダル =====
 function openSettings() {
-  modalClasses = JSON.parse(JSON.stringify(settings.classes));
-  modalActive = Math.min(settings.activeClass, modalClasses.length - 1);
-  renderSettingsClassSelect();
-  loadClassFields(modalActive);
   document.getElementById('jpTopicsInput').value = settings.jpTopics.join('\n');
   document.getElementById('enTopicsInput').value = settings.enTopics.join('\n');
   document.getElementById('settingsModal').classList.add('open');
@@ -1186,21 +1729,6 @@ function importSettings(ev) {
   };
   reader.readAsText(file);
 }
-function updateNameModeFields() {
-  const mode = document.querySelector('input[name="nameMode"]:checked').value;
-  document.getElementById('numberField').style.display = mode === 'number' ? 'block' : 'none';
-  document.getElementById('listField').style.display = mode === 'list' ? 'block' : 'none';
-  document.getElementById('rosterField').style.display = mode === 'roster' ? 'block' : 'none';
-}
-function updateRosterCount() {
-  const n = parseRoster(document.getElementById('rosterInput').value).length;
-  document.getElementById('rosterCount').textContent = n ? ('✓ ' + n + '名 読み込み') : '';
-}
-document.getElementById('modeNumber').addEventListener('change', updateNameModeFields);
-document.getElementById('modeList').addEventListener('change', updateNameModeFields);
-document.getElementById('modeRoster').addEventListener('change', updateNameModeFields);
-document.getElementById('rosterInput').addEventListener('input', updateRosterCount);
-
 // ===== カウントダウンタイマー =====
 const TIMER_MIN = 1, TIMER_MAX = 600; // 1秒〜10分
 const timers = {
@@ -1306,9 +1834,6 @@ function playAlarm() {
 ['jp', 'en'].forEach(k => { setToggleLabel(k); renderTimer(k); });
 
 function saveSettings() {
-  saveClassFields(modalActive);
-  settings.classes = modalClasses.map(normalizeClass);
-  settings.activeClass = Math.min(modalActive, settings.classes.length - 1);
   const parse = (id) => document.getElementById(id).value.split('\n').map(s => s.trim()).filter(Boolean);
   settings.jpTopics = parse('jpTopicsInput');
   settings.enTopics = parse('enTopicsInput');
@@ -1319,10 +1844,7 @@ function saveSettings() {
   settings.customEn = JSON.stringify(settings.enTopics) !== JSON.stringify(DEFAULT_EN_TOPICS);
   persist();
   // プールが変わったので履歴をリセット
-  pickHistory.names = []; pickHistory.jpTopic = []; pickHistory.enTopic = [];
-  renderMainClassSelect();
-  applySections();
-  resetNameSlots();
+  pickHistory.jpTopic = []; pickHistory.enTopic = [];
   closeSettings();
 }
 
